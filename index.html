@@ -451,6 +451,7 @@ var firebaseConfig={apiKey:"AIzaSyAE75wH2KUMk7g5i0S0ynK-z_uvHvZ_Gvg",authDomain:
 firebase.initializeApp(firebaseConfig);
 var fbDB=firebase.database();
 window.fbDB=fbDB;
+fbDB.ref('gold-market/chat/messages').limitToLast(50).on('child_added',function(s){var m=s.val();if(!m)return;addChatMsg(m.text,m.user,m.ts||Date.now());});
 var fbPrice=null;
 fbDB.ref('gold-market/price').on('value',function(s){var v=s.val(); if(!v) return; fbPrice=(typeof v==='object'?(v.value||v.price||''):v); applyFbPrice();});
 function applyFbPrice(){ if(!fbPrice) return; document.querySelectorAll('.price').forEach(function(el){ el.textContent=String(fbPrice); }); }
