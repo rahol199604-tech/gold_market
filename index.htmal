@@ -27,6 +27,8 @@ body{margin:0;background:#0a0e17;color:#fff;font-family:Arial,sans-serif;overflo
 .tf-btn{background:#f5c518;color:#000;border-color:#f5c518}
 .tools-btn.active{background:#38bdf8;color:#000}
 .cam-btn{width:32px;height:32px;min-width:32px;border:1px solid #334155;background:#1e293b;color:#fff;border-radius:50%;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+.cam-btn.selfie-live{width:72px;min-width:72px;border-radius:18px;font-size:10px;font-weight:900;gap:3px;letter-spacing:.2px;background:#ef4444;border-color:#ef4444;animation:camBlink 1s infinite}
+@media(max-width:380px){.cam-btn.selfie-live{width:68px;min-width:68px;font-size:9px}}
 .cam-btn.rec{background:#ef4444;border-color:#ef4444;animation:camBlink 1s infinite}
 @keyframes camBlink{50%{opacity:.6}}
 .chat-btn{width:32px;height:32px;min-width:32px;border:1px solid #334155;background:#1e293b;color:#fff;border-radius:50%;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;position:relative;overflow:visible;z-index:160}
@@ -71,16 +73,21 @@ body{margin:0;background:#0a0e17;color:#fff;font-family:Arial,sans-serif;overflo
 .chat-msg-avatar img{width:100%;height:100%;object-fit:cover}
 .chat-msg-col{display:flex;flex-direction:column;gap:4px;max-width:100%}
 .chat-msg{width:fit-content;max-width:100%;padding:8px 11px;border-radius:16px;font-size:13px;line-height:1.5;word-break:break-word;white-space:pre-wrap;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
-.chat-msg.me{background:#f5c518;color:#000;border-bottom-right-radius:4px}
-.chat-msg.other{background:#1e293b;color:#fff;border:1px solid #334155;border-bottom-left-radius:4px}
-.chat-msg-name{font-size:10px;font-weight:900;opacity:.75;margin-bottom:3px}
-.chat-msg.me .chat-msg-name{color:#7a5c00}
-.chat-msg.other .chat-msg-name{color:#38bdf8}
+.chat-msg.me,.chat-msg.other{background:var(--bubble-bg,rgba(56,189,248,.16));color:#eaf4ff;border:1px solid var(--bubble-border,rgba(125,211,252,.28));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 3px 12px rgba(0,0,0,.12)}
+.chat-msg.me{border-bottom-right-radius:5px}
+.chat-msg.other{border-bottom-left-radius:5px}
+.chat-msg-name{font-size:10px;font-weight:900;opacity:.9;margin-bottom:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;direction:rtl}
+.chat-msg.me .chat-msg-name,.chat-msg.other .chat-msg-name{color:var(--bubble-name,#7dd3fc)}
+.analyst-role{font-size:10px;font-weight:900;color:#f5c542!important;white-space:nowrap;text-shadow:0 0 7px #f5c54255}
+.analyst-badge{position:relative;display:inline-flex;align-items:center;justify-content:center;width:19px;height:22px;min-width:19px;background:linear-gradient(145deg,#fff0a6 0%,#f5c542 38%,#a66a08 100%);clip-path:polygon(50% 0,96% 15%,89% 67%,50% 100%,11% 67%,4% 15%);filter:drop-shadow(0 0 3px #f5c542);overflow:hidden;vertical-align:middle}
+.analyst-badge:before{content:"♛";position:relative;z-index:2;color:#4b3100;font-size:13px;line-height:1;text-shadow:0 1px 0 #fff4}
+.analyst-badge:after{content:"";position:absolute;z-index:3;top:-35%;left:-65%;width:42%;height:170%;background:linear-gradient(90deg,transparent,#fff,transparent);transform:skewX(-22deg);animation:analystBadgeShine 2.4s ease-in-out infinite}
+@keyframes analystBadgeShine{0%,18%{left:-65%;opacity:0}32%{opacity:1}70%,100%{left:140%;opacity:0}}
 .chat-msg-img{width:100%;max-width:220px;border-radius:10px;display:block;margin-top:4px;cursor:pointer;border:1px solid #0003}
 .chat-reply-quote{background:#0003;border-inline-start:3px solid #38bdf8;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:11px;line-height:1.5}
-.chat-msg.me .chat-reply-quote{background:#0002;border-inline-start-color:#7a5c00}
+.chat-msg.me .chat-reply-quote{background:rgba(0,0,0,.16);border-inline-start-color:var(--bubble-name,#7dd3fc)}
 .chat-reply-quote b{display:block;font-size:10px;color:#38bdf8}
-.chat-msg.me .chat-reply-quote b{color:#7a5c00}
+.chat-msg.me .chat-reply-quote b{color:var(--bubble-name,#7dd3fc)}
 .chat-reply-quote span{opacity:.85}
 .chat-reactions{display:flex;gap:4px;flex-wrap:wrap}
 .chat-reaction-pill{display:flex;align-items:center;gap:3px;background:#0f172a;border:1px solid #334155;border-radius:20px;padding:2px 7px;font-size:12px;cursor:pointer;line-height:1.4}
@@ -128,48 +135,56 @@ body{margin:0;background:#0a0e17;color:#fff;font-family:Arial,sans-serif;overflo
 .del-confirm-box p{margin:0 0 12px;color:#94a3b8;font-size:12px}
 .del-confirm-box .del-yes{width:100%;padding:11px;border:0;background:#ef4444;color:#fff;border-radius:10px;font-weight:bold;margin-bottom:8px}
 .del-confirm-box .del-no{width:100%;padding:10px;border:0;background:#334155;color:#fff;border-radius:10px;font-weight:bold}
-.cam-menu{position:absolute;top:44px;left:12px;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:6px;display:none;flex-direction:column;gap:2px;z-index:60;min-width:210px;box-shadow:0 10px 30px #0008}
+.cam-menu{position:absolute;top:44px;left:12px;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:6px;display:none;flex-direction:column;gap:2px;z-index:160;min-width:210px;box-shadow:0 10px 30px #0008}
 .cam-menu.show{display:flex}
 .cam-menu button{padding:10px;border:0;background:transparent;color:#fff;border-radius:8px;text-align:right;font-weight:bold;display:flex;gap:8px;align-items:center}
 .cam-menu button:hover{background:#334155}
 .cam-menu button.stop{color:#f87171}
-.cam-menu button.save{color:#4ade80}
-#facecam{position:absolute;bottom:70px;left:10px;width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #f5c518;z-index:40;display:none;background:#000;box-shadow:0 5px 20px #000a}
+#facecam{position:absolute;top:12px;right:12px;left:auto;bottom:auto;width:clamp(120px,30vw,170px);height:clamp(120px,30vw,170px);border-radius:50%;object-fit:cover;object-position:center;border:3px solid #f5c518;z-index:80;display:none;background:#000;box-shadow:0 5px 20px #000a;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+#facecam.active{display:block}
+.cam-live-label{display:none!important}
+.cam-live-label.show{display:none!important}
+@media(max-width:380px){#facecam{width:120px;height:120px}}
 #recBadge{position:absolute;top:8px;left:10px;background:#ef4444;color:#fff;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;display:none;z-index:40;direction:ltr}
 .about-btn{padding:6px 7px;height:32px;min-width:50px;border:1px solid #334155;background:#1e293b;color:#fff;border-radius:20px;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;flex-shrink:0;white-space:nowrap}
 .about-btn span{font-size:8px;line-height:1}
 .vip-btn{margin-inline-start:auto;padding:6px 11px;height:32px;min-width:68px;border:1px solid #f5c518;background:#1e293b;color:#f5c518;border-radius:20px;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;flex-shrink:0;white-space:nowrap;position:relative;overflow:hidden;box-shadow:0 0 10px #f5c51833}
 .vip-btn span{font-size:8px}
 .vip-btn .crown{font-size:13px}
+.vip-crown{display:inline-block;margin-inline-start:4px;font-size:14px;animation:vipShake 1.2s ease-in-out infinite vipCrownShine 1.8s linear infinite;filter:drop-shadow(0 0 4px #facc15)}
+@keyframes vipShake{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-12deg) translateY(-1px)}75%{transform:rotate(12deg) translateY(-1px)}}
+@keyframes vipCrownShine{0%{filter:drop-shadow(0 0 2px #facc15)}50%{filter:drop-shadow(0 0 8px #fde047) brightness(1.4)}100%{filter:drop-shadow(0 0 2px #facc15)}}
 .vip-btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);animation:vipShine 2.8s infinite}
 @keyframes vipShine{0%{left:-60%}60%,100%{left:130%}}
 .vip-btn.active{background:#1e293b;border-color:#22c55e;color:#22c55e}
 .vip-btn.analyst{background:#f5c518;color:#000;border-color:#f5c518}
-.about-overlay,.vip-overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.about-overlay,.vip-overlay{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:100;padding:12px}
 .about-overlay.show,.vip-overlay.show{display:flex}
-.about-box,.vip-box{width:100%;max-width:360px;background:#0f172a;border:1px solid #334155;border-radius:18px;padding:18px;text-align:center;box-shadow:0 20px 50px #000;max-height:92dvh;overflow-y:auto}
-.about-logo,.vip-logo{width:64px;height:64px;background:#f5c518;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 10px}
-.about-box h3,.vip-box h3{margin:0 0 6px;font-size:17px}
-.about-box p,.vip-box p{margin:0 0 12px;color:#94a3b8;font-size:12px;line-height:1.7}
-.vip-features{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px;text-align:right;font-size:12px;line-height:1.8;margin-bottom:10px}
-.vip-price{font-size:18px;font-weight:900;color:#f5c518;margin-bottom:8px}
-.vip-price small{font-size:12px;color:#94a3b8;font-weight:normal}
-.vip-wallet{background:#1e293b;border:1px dashed #f5c518;border-radius:10px;padding:10px;margin-bottom:8px;direction:ltr}
-.vip-wallet b{color:#f5c518;display:block;margin-bottom:4px;font-size:11px}
-.vip-wallet span{font-size:11px;word-break:break-all;color:#fff}
-.vip-copy{margin-top:8px;padding:8px 12px;border:0;background:#f5c518;color:#000;border-radius:8px;font-weight:bold;font-size:12px;width:100%}
-.vip-input{width:100%;padding:11px;border:1px solid #334155;background:#0a0e17;color:#fff;border-radius:10px;text-align:center;font-size:13px;font-weight:bold;margin-bottom:8px;direction:ltr}
-.vip-activate{width:100%;padding:11px;border:0;background:#22c55e;color:#fff;border-radius:10px;font-weight:bold;font-size:13px;margin-bottom:8px}
-.vip-activate-analyst{background:linear-gradient(135deg,#f5c518,#ffdf6b);color:#000}
-.vip-tg{width:100%;padding:11px;border-radius:10px;color:#fff;text-decoration:none;font-weight:bold;font-size:13px;background:#229ed9;display:flex;align-items:center;justify-content:center;gap:6px}
-.vip-top-msg{font-size:13px;color:#e2e8f0;line-height:1.8;margin:0 0 12px;text-align:center;font-weight:bold}
-.vip-tier{position:relative;border-radius:14px;padding:12px;margin-bottom:10px;text-align:right}
-.vip-tier-analyst{border:2px solid #f5c518;background:linear-gradient(135deg,#f5c51822,#ffdf6b11);box-shadow:0 0 18px #f5c51833}
+.about-box,.vip-box{width:100%;max-width:330px;background:linear-gradient(160deg,#111c31,#0b1220);border:1px solid #334155;border-radius:16px;padding:14px;text-align:center;box-shadow:0 18px 45px #000c;max-height:88dvh;overflow-y:auto}
+.about-logo,.vip-logo{width:48px;height:48px;background:linear-gradient(145deg,#ffe47a,#d6a900);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;margin:0 auto 7px;box-shadow:0 0 15px #f5c51844}
+.about-box h3,.vip-box h3{margin:0 0 5px;font-size:16px}
+.about-box p,.vip-box p{margin:0 0 9px;color:#94a3b8;font-size:11px;line-height:1.6}
+.vip-top-msg{font-size:12px;color:#e2e8f0;line-height:1.6;margin:0 0 9px;text-align:center;font-weight:bold}
+.vip-tier{position:relative;border-radius:12px;padding:12px 10px 10px;margin-bottom:8px;text-align:right}.vip-tier>b{padding-left:30px}
+.vip-tier-analyst{border:1.5px solid #f5c518;background:linear-gradient(135deg,#f5c51818,#ffdf6b08);box-shadow:0 0 12px #f5c51820}
 .vip-tier-viewer{border:1px solid #334155;background:#1e293b}
-.vip-tier b{font-size:14px;display:block}
-.vip-tier .tier-price{font-size:18px;font-weight:900;color:#f5c518;margin:4px 0}
-.vip-tier .tier-price small{font-size:11px;color:#94a3b8;font-weight:normal}
-.vip-tier p{font-size:11px;line-height:1.7;margin:0 0 8px;color:#cbd5e1}
+.vip-tier b{font-size:13px;display:block}
+.vip-tier .tier-price{font-size:17px;font-weight:900;color:#f5c518;margin:3px 0 7px}
+.vip-tier .tier-price small{font-size:10px;color:#94a3b8;font-weight:normal}
+.vip-tier p{font-size:10px;line-height:1.5;margin:0 0 6px;color:#cbd5e1}
+.vip-select{width:100%;padding:9px;border:0;border-radius:9px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#f5c518,#ffe27a);color:#111}
+.vip-tier-viewer .vip-select{background:#22c55e;color:#fff}
+.vip-wallet{background:#1e293b;border:1px dashed #f5c518;border-radius:10px;padding:9px;margin:8px 0;direction:ltr}
+.vip-wallet b{color:#f5c518;display:block;margin-bottom:4px;font-size:11px}
+.vip-wallet span{font-size:10px;word-break:break-all;color:#fff}
+.vip-copy{margin-top:7px;padding:7px 10px;border:0;background:#f5c518;color:#000;border-radius:8px;font-weight:bold;font-size:11px;width:100%}
+.vip-payment{display:none;text-align:center;border-top:1px solid #334155;margin-top:9px;padding-top:9px}
+.vip-payment.show{display:block}
+.vip-payment-title{font-size:13px;font-weight:bold;color:#f5c518;margin-bottom:5px}
+.vip-payment-note{font-size:10px;color:#cbd5e1;line-height:1.6;margin-bottom:8px}
+.vip-confirm-send{width:100%;padding:10px;border:0;background:#22c55e;color:#fff;border-radius:9px;font-weight:bold;font-size:12px}
+.vip-close{margin-top:8px;width:100%;padding:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;border-radius:9px;font-weight:bold;font-size:11px}
+.vip-request-status{font-size:11px;line-height:1.6;color:#4ade80;margin-top:7px;min-height:16px}
 .vip-info-btn{position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;border:1px solid #f5c518;background:#0f172a;color:#f5c518;font-weight:900;font-size:14px;cursor:pointer;animation:vipInfoPulse 1.4s infinite;box-shadow:0 0 12px #f5c51888;z-index:2}
 @keyframes vipInfoPulse{0%,100%{transform:scale(1);box-shadow:0 0 6px #f5c51866}50%{transform:scale(1.15);box-shadow:0 0 18px #f5c518cc}}
 .vip-info-modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:500;padding:16px}
@@ -240,7 +255,24 @@ body{margin:0;background:#0a0e17;color:#fff;font-family:Arial,sans-serif;overflo
 .bottom .supply-card .lbl{color:#fca5a5}
 .bottom b{color:#f8fafc;font-weight:900;direction:ltr;font-size:11px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 @keyframes zoneCardShine{0%,12%{left:-75%;opacity:0}25%{opacity:1}58%,100%{left:140%;opacity:0}}
-@media(max-width:380px){.bottom{gap:5px;padding-left:6px;padding-right:6px}.bottom .row{min-height:40px;padding:6px 4px;gap:4px}.bottom .lbl,.bottom b{font-size:10px}.tfbar{gap:4px;padding:6px 5px}.tf-btn,.tools-btn{padding:6px 8px;font-size:11px}.cam-btn{width:30px;height:30px;min-width:30px;font-size:14px}.chat-btn{width:30px;height:30px;min-width:30px;font-size:14px}.about-btn{font-size:10px;padding:5px 6px;height:30px;min-width:46px}.vip-btn{font-size:11px;padding:5px 9px;height:30px;min-width:64px}.liquidity-widget{flex:0 0 74px;width:74px;min-width:74px;max-width:74px;height:31px}#facecam{width:90px;height:90px}.chat-img-btn{font-size:11px;padding:0 8px}}
+@media(max-width:380px){.bottom{gap:5px;padding-left:6px;padding-right:6px}.bottom .row{min-height:40px;padding:6px 4px;gap:4px}.bottom .lbl,.bottom b{font-size:10px}.tfbar{gap:4px;padding:6px 5px}.tf-btn,.tools-btn{padding:6px 8px;font-size:11px}.cam-btn{width:30px;height:30px;min-width:30px;font-size:14px}.cam-btn.selfie-live{width:68px;min-width:68px;font-size:9px}.chat-btn{width:30px;height:30px;min-width:30px;font-size:14px}.about-btn{font-size:10px;padding:5px 6px;height:30px;min-width:46px}.vip-btn{font-size:11px;padding:5px 9px;height:30px;min-width:64px}.liquidity-widget{flex:0 0 74px;width:74px;min-width:74px;max-width:74px;height:31px}#facecam{width:90px;height:90px}.chat-img-btn{font-size:11px;padding:0 8px}}
+
+/* نافذة تأكيد مشاركة التحليل */
+.analysis-share-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:520;padding:18px;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.analysis-share-overlay.show{display:flex}
+.analysis-share-box{width:100%;max-width:360px;background:linear-gradient(155deg,#1e293b 0%,#111c31 55%,#0a0e17 100%);border:1px solid #f5c518;border-radius:20px;padding:20px 17px 16px;text-align:center;box-shadow:0 20px 60px #000d,0 0 24px #f5c51820;animation:analysisShareIn .22s ease-out}
+@keyframes analysisShareIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.analysis-share-icon{width:54px;height:54px;margin:0 auto 11px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:27px;background:linear-gradient(145deg,#f5c518,#ffe47a);box-shadow:0 5px 18px #f5c51833}
+.analysis-share-box h3{font-size:17px;margin:0 0 8px;color:#f8fafc}
+.analysis-share-box p{font-size:13px;line-height:1.8;color:#fde68a;margin:0 0 13px}
+.analysis-share-input{width:100%;min-height:112px;max-height:190px;resize:vertical;padding:12px;border-radius:12px;border:1px solid #475569;background:#0a0e17;color:#fff;font:14px Arial,sans-serif;line-height:1.7;text-align:right;outline:none;box-shadow:inset 0 2px 8px #0006}
+.analysis-share-input:focus{border-color:#f5c518;box-shadow:0 0 0 2px #f5c51822}
+.analysis-share-actions{display:flex;gap:9px;margin-top:14px}
+.analysis-share-actions button{flex:1;min-height:43px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer}
+.analysis-share-cancel{background:#1e293b;border:1px solid #64748b;color:#cbd5e1}
+.analysis-share-submit{background:linear-gradient(135deg,#f5c518,#ffe27a);border:1px solid #f5c518;color:#111;box-shadow:0 4px 14px #f5c51822}
+.analysis-share-submit:disabled{opacity:.55;cursor:not-allowed}
+
 </style>
 </head>
 <body>
@@ -250,46 +282,99 @@ body{margin:0;background:#0a0e17;color:#fff;font-family:Arial,sans-serif;overflo
  <button class="tf-btn" id="tfBtn" onclick="toggleTF()">1 ساعة ▼</button>
  <div class="liquidity-widget neutral" id="liquidityWidget" onclick="onLiquidityClick()" title="عداد السيولة"><div class="liquidity-labels"><span class="liquidity-sell">SELL</span><span class="liquidity-draw">DRAW</span><span class="liquidity-buy">BUY</span></div><div class="liquidity-track"></div><div class="liquidity-needle" id="liquidityNeedle"></div><div class="liquidity-name">سيولة</div><div class="liq-lock" id="liqLock">🔐</div></div>
  <button class="tools-btn" id="toolsBtn" onclick="toggleTools()">🛠️ أدوات</button>
- <button class="cam-btn" id="camBtn" onclick="toggleCamMenu()" title="تسجيل">📷</button>
- <button class="chat-btn" id="chatBtn" onclick="toggleChat()" title="تشات">🔔<span class="chat-dot"></span></button>
- <button class="about-btn" onclick="toggleAbout()">حول <span>▼</span></button>
+ <button class="cam-btn" id="camBtn" onclick="handleCamButtonClick()" title="تسجيل">📷</button>
+ <button class="chat-btn" id="chatBtn" onclick="toggleChat()" title="تشات">🔔<span class="chat-dot"></span</button>
  <button class="vip-btn" id="vipBtn" onclick="toggleVIP()"><span class="crown">👑</span> VIP <span>▼</span></button>
  </div>
- <div class="cam-menu" id="camMenu"><button onclick="startScreenRecord()">🖥️ تسجيل الشاشة</button><button onclick="startVideoRecord()">🎥 تسجيل الشاشة + فيس كام</button><button onclick="stopRecording()" class="stop" id="stopBtn" style="display:none">⏹️ إيقاف وتحميل الفيديو</button><button onclick="saveToStudio()" class="save" id="saveBtn" style="display:none">💾 حفظ بالاستوديو</button></div>
  <div class="tf-menu" id="tfMenu"><button onclick="setTF('M5',this)">5 دقائق</button><button onclick="setTF('M15',this)">15 دقيقة</button><button onclick="setTF('M30',this)">30 دقيقة</button><button onclick="setTF('H1',this)" class="active">1 ساعة</button><button onclick="setTF('H4',this)">4 ساعات</button><button onclick="setTF('D',this)">يومي</button><button onclick="setTF('W',this)">أسبوعي</button><button onclick="setTF('M',this)">شهري</button></div>
+ <div class="cam-menu" id="camMenu"><button type="button" id="camStartBtn" onclick="startVideoRecord()">🎥 تسجيل الشاشة مع السيلفي والميكروفون</button><button type="button" id="screenRecordBtn" onclick="startScreenRecord()">📱 تسجيل الشاشة فقط</button><button type="button" class="stop" onclick="stopSelfiePreview()">✕ إيقاف الكاميرا / التسجيل</button></div>
+<div id="recordSaveOverlay" style="display:none;position:fixed;inset:0;z-index:99998;background:#000c;align-items:center;justify-content:center;padding:18px">
+  <div style="width:100%;max-width:340px;background:#0f172a;border:1px solid #f5c518;border-radius:18px;padding:18px;text-align:center;box-shadow:0 18px 45px #000">
+    <div style="font-size:30px;margin-bottom:6px">🎬</div>
+    <b style="display:block;font-size:16px;margin-bottom:7px">تم تجهيز التسجيل</b>
+    <div id="recordSaveInfo" style="font-size:12px;color:#cbd5e1;line-height:1.7;margin-bottom:14px">اختر حفظ الفيديو على الهاتف أو مشاركته.</div>
+    <button type="button" onclick="saveToStudio()" style="width:100%;padding:12px;border:0;border-radius:11px;background:#22c55e;color:#04130a;font-weight:bold;font-size:14px;margin-bottom:8px">⬇️ حفظ الفيديو / الاستوديو</button>
+    <button type="button" onclick="shareRecordedVideo()" style="width:100%;padding:11px;border:1px solid #38bdf8;border-radius:11px;background:#1e293b;color:#fff;font-weight:bold;font-size:13px;margin-bottom:8px">📤 مشاركة الفيديو</button>
+    <button type="button" onclick="closeRecordSave()" style="width:100%;padding:10px;border:0;border-radius:11px;background:#334155;color:#fff;font-weight:bold">إغلاق</button>
+  </div>
+</div>
  <div class="tools-menu" id="toolsMenu"><button onclick="setTool('channel',this)"><span class="channel-sample"></span> قناة سعرية</button><button onclick="setTool('pencil',this)">✏️ قلم</button><button onclick="setTool('arrow',this)">➡️ سهم</button><button onclick="openHlineBox()">➖ خط افقي</button><button onclick="setTool('trend',this)"><span class="trend-sample"></span> خط الاتجاه</button><button onclick="setTool('fib',this)">📐 فيبوناتشي</button><button onclick="clearDraw()" style="color:#f87171">🗑️ حذف الجميع</button></div>
  <div id="hlineBox"><button style="background:#22c55e" onclick="pickHlineColor('#22c55e')"></button><button style="background:#ef4444" onclick="pickHlineColor('#ef4444')"></button><button style="background:#f5c518" onclick="pickHlineColor('#f5c518')"></button><button style="background:#38bdf8" onclick="pickHlineColor('#38bdf8')"></button><button style="background:#ffffff" onclick="pickHlineColor('#ffffff')"></button><button style="background:#a78bfa" onclick="pickHlineColor('#a78bfa')"></button></div>
 </div>
 <div class="profile-overlay" id="profileOverlay" onclick="if(event.target===this)toggleProfile(false)"><div class="profile-box"><div class="profile-avatar" id="profileAvatar" onclick="document.getElementById('profilePhotoInput').click()">👤<span class="profile-cam">📷</span></div><input type="file" id="profilePhotoInput" accept="image/*" style="display:none" onchange="onProfilePhoto(this)"><h3>ملفك الشخصي</h3><input class="profile-input" id="profileNameInput" placeholder="اكتب اسمك..."><div class="profile-gender"><button id="genderFemale" onclick="setGender('female')">👩 أنثى</button><button id="genderMale" onclick="setGender('male')">👨 ذكر</button></div><button class="profile-save" onclick="saveProfile()">تسجيل الدخول</button><div class="profile-privacy">🔒 تنبيه الأمان: بياناتك محفوظة على جهازك فقط، ولا يمكن لأي شخص التواصل معك أو الاطلاع على معلوماتك. للحفاظ على بيئة حوار محترمة، اضغط مطولاً على صورة الحساب للحظر أو الإبلاغ، وسيعمل النظام على تنظيف بيئة الحوار. الصور المسموحة بالتشات هي صورة التشارت والتحليل فقط، وأي صورة خارجية مرفوضة.</div><button class="profile-delete" onclick="deleteProfile()">حذف الحساب</button></div></div>
-<div class="chat-overlay" id="chatOverlay"><div class="chat-box"><div class="chat-head"><div class="chat-head-avatar" id="chatHeadAvatar" onclick="toggleProfile(true)">👤</div><b id="chatHeadName">تشات - GOLD MARKET</b><button class="chat-head-edit" onclick="toggleProfile(true)" title="تعديل ملفي">✏️</button><button class="chat-close" onclick="toggleChat(false)">✕</button></div><div class="chat-msgs" id="chatMsgs"></div><div class="chat-reply-preview" id="replyPreview"><div class="reply-bar"></div><div class="reply-text"><b id="replyPreviewName">رد على</b><span id="replyPreviewText"></span></div><button class="reply-cancel" onclick="cancelReply()">✕</button></div><div class="chat-input-row"><button class="chat-img-btn" onclick="startShareAnalysis()" title="مشاركة تحليل">📊 مشاركة تحليل</button><input class="chat-input" id="chatInput" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">إرسال</button></div></div></div>
+<div class="chat-overlay" id="chatOverlay"><div class="chat-box"><div class="chat-head"><div class="chat-head-avatar" id="chatHeadAvatar" onclick="toggleProfile(true)">👤</div><b id="chatHeadName">تشات - GOLD MARKET</b><button class="chat-head-edit" onclick="toggleProfile(true)" title="تعديل ملفي">✏️</button><button class="chat-close" onclick="toggleChat(false)">✕</button></div><div class="chat-msgs" id="chatMsgs"></div><div class="chat-reply-preview" id="replyPreview"><div class="reply-bar"></div><div class="reply-text"><b id="replyPreviewName">رد على</b><span id="replyPreviewText"></span></div><button class="reply-cancel" onclick="cancelReply()">✕</button></div><div class="chat-input-row"><button class="chat-img-btn" onclick="startShareAnalysis()" title="مشاركة تحليل">📊 مشاركة تحليل</button><input class="chat-input" id="chatInput" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendChat();}"><button class="chat-send" type="button" onmousedown="event.preventDefault()" onclick="sendChat()">إرسال</button></div></div></div>
 <div class="img-viewer" id="imgViewer" onclick="if(event.target===this)closeImageViewer()"><div class="img-viewer-top"><b>📊 صورة التشارت والتحليل</b><button onclick="closeImageViewer()">✕</button></div><img id="imgViewerImg" src=""><div class="img-viewer-hint">اضغط على الصورة للتكبير / اضغط ✕ للإغلاق</div></div>
 <div class="del-confirm" id="delConfirm" onclick="if(event.target===this)closeDeleteConfirm()"><div class="del-confirm-box"><b>حذف الرسالة؟</b><p>بدك تحذف رسالتك؟ ما فيك ترجعها بعد الحذف.</p><button class="del-yes" onclick="confirmDeleteOwnMessage()">🗑️ نعم، حذف</button><button class="del-no" onclick="closeDeleteConfirm()">إلغاء</button></div></div>
-<div class="about-overlay" id="aboutOverlay" onclick="if(event.target===this)toggleAbout(false)"><div class="about-box"><div class="about-logo">🥇</div><h3>حول المنصة - Stock001</h3><p>منصة تحليل الذهب XAU/USD<br>مناطق طلب وعرض، سيولة، قناة سعرية، وأدوات رسم احترافية.<br>البيانات من OANDA Practice.</p><div class="about-social"><a class="about-tt" href="https://www.tiktok.com/@ahmadali19955" target="_blank" rel="noopener">🎵 تيك توك - @ahmadali19955</a><a class="about-yt" href="https://www.youtube.com/@Ahmad1995Ali" target="_blank" rel="noopener">▶️ يوتيوب - Ahmad Ali</a><a class="about-tg" href="https://t.me/stockmarket2011" target="_blank" rel="noopener">✈️ تيليجرام - stockmarket2011</a><a class="about-mail" href="mailto:ahmad1996aliaass@gmail.com">📧 بريد - ahmad1996aliaass@gmail.com</a></div><button class="about-close" onclick="toggleAbout(false)">إغلاق</button></div></div>
-<div class="vip-overlay" id="vipOverlay" onclick="if(event.target===this)toggleVIP(false)"><div class="vip-box"><div class="vip-logo">👑</div><h3>انضم إلى VIP</h3><p class="vip-top-msg">اختر الباقة المناسبة لك، وفعّل اشتراكك لمدة 30 يوماً.</p><div id="vipStatus" style="font-size:12px;color:#4ade80;margin-bottom:8px;text-align:center"></div><div class="vip-tier vip-tier-analyst"><button class="vip-info-btn" onclick="openVipInfo('analyst')">!</button><b>📉 تفعيل محلل</b><div class="tier-price">50$ <small>/ شهرياً - USDT</small></div><input class="vip-input" id="vipCodeAnalyst" placeholder="كود المحلل - مثال ANALYST-01"><button class="vip-activate vip-activate-analyst" onclick="activateVIP('analyst')">تفعيل محلل 50$</button></div><div class="vip-tier vip-tier-viewer"><button class="vip-info-btn" onclick="openVipInfo('viewer')">!</button><b>👁️ تفعيل مشاهد</b><div class="tier-price">35$ <small>/ شهرياً - USDT</small></div><input class="vip-input" id="vipCodeInput" placeholder="كود التفعيل - مثال VIP-01"><button class="vip-activate" onclick="activateVIP('viewer')">تفعيل مشاهد 35$</button></div><div class="vip-wallet"><b>عنوان المحفظة - USDT TRC20</b><span id="walletAddr">TU5bk6UKPx3BgnFFhTgToxt7VP9mja7rWJ</span><button class="vip-copy" onclick="copyWallet()">📋 نسخ عنوان المحفظة</button></div><a class="vip-tg" href="https://t.me/Stockmarket2013" target="_blank" rel="noopener">✈️ تيليجرام للتفعيل - @Stockmarket2013</a><button class="vip-close" onclick="toggleVIP(false)">إغلاق</button></div></div>
+<div class="vip-overlay" id="vipOverlay" onclick="if(event.target===this)toggleVIP(false)"><div class="vip-box"><div class="vip-logo">👑</div><h3>اشتراكات GOLD MARKET</h3><p class="vip-top-msg">اختر باقتك، ثم أرسل حوالة USDT TRC20 لتأكيد الطلب.</p><div id="vipStatus" style="font-size:11px;color:#4ade80;margin-bottom:7px;text-align:center"></div>
+<div class="vip-tier vip-tier-analyst"><button class="vip-info-btn" type="button" onclick="openVipInfo('analyst')" aria-label="مميزات اشتراك المحلل">؟</button><b>📉 اشتراك محلل</b><div class="tier-price">50$ <small>/ 30 يوماً · USDT</small></div><button class="vip-select" onclick="chooseVipPlan('analyst')">اشتراك محلل</button></div>
+<div class="vip-tier vip-tier-viewer"><button class="vip-info-btn" type="button" onclick="openVipInfo('viewer')" aria-label="مميزات اشتراك VIP">؟</button><b>👑 اشتراك VIP</b><div class="tier-price">35$ <small>/ 30 يوماً · USDT</small></div><button class="vip-select" onclick="chooseVipPlan('viewer')">اشتراك VIP</button></div>
+<div class="vip-payment" id="vipPayment"><div class="vip-payment-title" id="vipPaymentTitle">الدفع عبر USDT TRC20</div><div class="vip-payment-note">حوّل المبلغ الموضّح إلى عنوان المحفظة، ثم اضغط «تم إرسال الحوالة». لن يُفعّل الاشتراك إلا بعد مراجعة الحوالة والموافقة عليها.</div><div class="vip-wallet"><b>USDT · شبكة TRC20</b><span id="walletAddr">TU5bk6UKPx3BgnFFhTgToxt7VP9mja7rWJ</span><button class="vip-copy" onclick="copyWallet()">📋 نسخ عنوان المحفظة</button></div><button class="vip-confirm-send" id="vipSendBtn" onclick="sendSubscriptionRequest()">تم إرسال الحوالة</button><div class="vip-request-status" id="vipRequestStatus"></div></div>
+<button class="vip-close" onclick="toggleVIP(false)">إغلاق</button></div></div>
 <div class="vip-info-modal" id="vipInfoModal" onclick="if(event.target===this)closeVipInfo()"><div class="vip-info-box"><h3 id="vipInfoTitle">معلومات الباقة</h3><div id="vipInfoBody"></div><button class="vip-info-close" onclick="closeVipInfo()">إغلاق</button></div></div>
 <div id="wrap"><div id="chart"></div><canvas id="zones"></canvas><canvas id="draw"></canvas><div class="share-bar" id="shareBar"><button class="share-go" onclick="confirmShareAnalysis()">مشاركة</button><button class="share-cancel" onclick="cancelShareAnalysis()">✕</button></div><video id="facecam" autoplay muted playsinline></video><div id="recBadge">● REC</div><div id="errorMsg"></div><button id="retry" onclick="loadData()">🔄 إعادة المحاولة</button></div>
 <div id="selBar"><button id="selDel">🗑️ حذف</button><button id="selX">✕</button></div>
+<div class="analysis-share-overlay" id="analysisShareOverlay" onclick="if(event.target===this)cancelAnalysisShareDialog()"><div class="analysis-share-box"><div class="analysis-share-icon">📊</div><h3>مشاركة تحليل</h3><p>مشاركة تحليل يساهم بنمو شعبيتك داخل المجتمع</p><textarea id="analysisShareText" class="analysis-share-input" placeholder="أكتب تحليلك" maxlength="1500"></textarea><div class="analysis-share-actions"><button type="button" class="analysis-share-cancel" onclick="cancelAnalysisShareDialog()">إلغاء مشاركة</button><button type="button" class="analysis-share-submit" id="analysisShareSubmit" onclick="publishChartAnalysis()">مشاركة التحليل</button></div></div></div>
 <div class="bottom"><div class="row demand-card"><span class="lbl">🟢 الطلب</span><b id="demandPrice">---</b></div><div class="row supply-card"><span class="lbl">🔴 العرض</span><b id="supplyPrice">---</b></div></div>
 <script>
 "use strict";
 const PERIODS=5,OFFSET_USD=1.0,OB_PERIOD=PERIODS+1,OUTPUT_SIZE=200,EXTEND=50;
 const OANDA_BASE="https://api-fxpractice.oanda.com/v3";
 const TF_NAMES={M5:"5 دقائق",M15:"15 دقيقة",M30:"30 دقيقة",H1:"1 ساعة",H4:"4 ساعات",D:"يومي",W:"أسبوعي",M:"شهري"};
-const VIP_CODES=["VIP-01","VIP-02","VIP-03","VIP-04","VIP-05","VIP-06","VIP-07","VIP-08","VIP-09","VIP-10","VIP-11","VIP-12","VIP-13","VIP-14","VIP-15","VIP-16","VIP-17","VIP-18","VIP-19","VIP-20","VIP-2026-01","VIP-2026-02","VIP-2026-03","VIP-2026-04","VIP-2026-05"];
-const ANALYST_CODES=["ANALYST-01","ANALYST-02","ANALYST-03","ANALYST-04","ANALYST-05","ANALYST-06","ANALYST-07","ANALYST-08","ANALYST-09","ANALYST-10","VIP-50-01","VIP-50-02","VIP-50-03","VIP-50-04","VIP-50-05"];
 function getTier(){try{const t=localStorage.getItem("stock001_tier")||"";if(t==="analyst"||t==="viewer")return t;const old=Number(localStorage.getItem("stock001_vip_until")||0);if(old>Date.now())return "viewer";return "";}catch(e){return ""}}
 function getVIPUntil(){try{return Number(localStorage.getItem("stock001_vip_until")||0)}catch(e){return 0}}
 function isVIP(){return (getTier()==="viewer"||getTier()==="analyst")&&getVIPUntil()>Date.now()}
 function isAnalyst(){return getTier()==="analyst"&&getVIPUntil()>Date.now()}
 function isViewerVIP(){return getTier()==="viewer"&&getVIPUntil()>Date.now()}
 function vipDaysLeft(){const u=getVIPUntil();if(!u||u<=Date.now())return 0;return Math.ceil((u-Date.now())/(1000*60*60*24))}
-function updateVIPUI(){const btn=document.getElementById("vipBtn");const lock=document.getElementById("liqLock");if(isAnalyst()){if(btn){btn.classList.add("active");btn.classList.add("analyst");btn.innerHTML='<span class="crown">📉</span> محلل ✓ <span>▼</span>'}if(lock)lock.style.display="none";const st=document.getElementById("vipStatus");if(st)st.innerText="📉 محلل مفعّل - باقي "+vipDaysLeft()+" يوم";}else if(isViewerVIP()){if(btn){btn.classList.add("active");btn.classList.remove("analyst");btn.innerHTML='<span class="crown">👑</span> VIP ✓ <span>▼</span>'}if(lock)lock.style.display="none";const st=document.getElementById("vipStatus");if(st)st.innerText="✅ VIP مشاهد مفعّل - باقي "+vipDaysLeft()+" يوم";}else{if(btn){btn.classList.remove("active");btn.classList.remove("analyst");btn.innerHTML='<span class="crown">👑</span> VIP <span>▼</span>'}if(lock)lock.style.display="flex";const st=document.getElementById("vipStatus");if(st)st.innerText="";}updateShareBtn();}
+function updateVIPUI(){const btn=document.getElementById("vipBtn");const lock=document.getElementById("liqLock");if(isAnalyst()){if(btn){btn.classList.add("active");btn.classList.add("analyst");btn.innerHTML='<span class="crown">📉</span> محلل ✓ <span>▼</span>'}if(lock)lock.style.display="none";const st=document.getElementById("vipStatus");if(st)st.innerText="📉 محلل مفعّل - باقي "+vipDaysLeft()+" يوم";}else if(isViewerVIP()){if(btn){btn.classList.add("active");btn.classList.remove("analyst");btn.innerHTML='<span class="crown">👑</span> VIP ✓ <span>▼</span>'}if(lock)lock.style.display="none";const st=document.getElementById("vipStatus");if(st)st.innerText="✅ VIP مفعّل - باقي "+vipDaysLeft()+" يوم";}else{if(btn){btn.classList.remove("active");btn.classList.remove("analyst");btn.innerHTML='<span class="crown">👑</span> VIP <span>▼</span>'}if(lock)lock.style.display="flex";const st=document.getElementById("vipStatus");if(st)st.innerText="";}updateShareBtn();}
 function toggleVIP(force){const o=document.getElementById("vipOverlay");if(typeof force==="boolean"){o.classList.toggle("show",force);}else{o.classList.toggle("show");}updateVIPUI();document.getElementById("tfMenu").classList.remove("show");document.getElementById("toolsMenu").classList.remove("show");document.getElementById("camMenu").classList.remove("show");document.getElementById("aboutOverlay").classList.remove("show");document.getElementById("chatOverlay").classList.remove("show");document.getElementById("hlineBox").classList.remove("show");}
 function onLiquidityClick(){if(!isVIP()){toggleVIP(true);return;}}
-function copyWallet(){const t=document.getElementById("walletAddr").innerText.trim();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert("تم نسخ عنوان المحفظة ✅")).catch(()=>{fallbackCopy(t)})}else{fallbackCopy(t)}}
+let selectedVipTier="";
+function chooseVipPlan(tier){selectedVipTier=tier;const pay=document.getElementById("vipPayment");const title=document.getElementById("vipPaymentTitle");const status=document.getElementById("vipRequestStatus");const btn=document.getElementById("vipSendBtn");pay.classList.add("show");title.textContent=tier==="analyst"?"دفع اشتراك محلل · 50 USDT":"دفع اشتراك VIP · 35 USDT";status.textContent="";btn.disabled=false;btn.textContent="تم إرسال الحوالة";pay.scrollIntoView({behavior:"smooth",block:"nearest"});}
+function copyWallet(){const t=document.getElementById("walletAddr").innerText.trim();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert("تم نسخ عنوان المحفظة ✅")).catch(()=>fallbackCopy(t))}else{fallbackCopy(t)}}
 function fallbackCopy(t){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");alert("تم نسخ عنوان المحفظة ✅")}catch(e){alert(t)}ta.remove();}
-function activateVIP(tier){let inpId="vipCodeInput";let list=VIP_CODES;let label="VIP مشاهد 35$";let daysMsg="VIP مشاهد";if(tier==="analyst"){inpId="vipCodeAnalyst";list=ANALYST_CODES;label="محلل 50$";daysMsg="محلل";}const inp=document.getElementById(inpId);const code=(inp.value||"").trim().toUpperCase();if(!code){alert("ادخل كود التفعيل - "+label);return;}if(list.indexOf(code)===-1){alert("الكود غلط، تأكد من الكود أو تواصل على تيليجرام @Stockmarket2013");return;}const until=Date.now()+30*24*60*60*1000;try{localStorage.setItem("stock001_vip_until",String(until));localStorage.setItem("stock001_tier",tier);localStorage.setItem("stock001_vip_code",code)}catch(e){}updateVIPUI();updateProfileUI();if(candles.length){calc();calculateLiquidity();}alert("تم التفعيل بنجاح ✅ - 30 يوم "+daysMsg);toggleVIP(false);}
-function openVipInfo(tier){const m=document.getElementById("vipInfoModal");const t=document.getElementById("vipInfoTitle");const b=document.getElementById("vipInfoBody");if(tier==="analyst"){t.innerText="📉 تفعيل محلل - 50$";b.innerHTML='<div class="info-mot">تسجيلك محلل هو استثمار لنفسك لتنمية شعبيتك في هذا المجال واستقطاب الاهتمام الخالص في عملك لأن جوهر وجودك هنا مع أصحاب اهتمام مشترك وليس عشوائي.</div><div class="info-list">✅ مناطق الطلب والعرض<br>✅ إشارات الشراء والبيع<br>✅ عداد السيولة<br>✅ تحديث لحظي<br>📉 نشر التحليل للعام<br>📉 مشاركة التحليل<br>📉 شارة محلل معتمد في المحادثة</div><div class="info-note">🔒 حماية المحلل: لا يمكن حظر المحلل من قبل الأعضاء. يتمتع المحلل بحصانة من الحظر، وذلك لدعم دوره في تقديم التحليل والمحتوى. في حال إساءة المحلل للمجتمع، يمكن كتمه لفترة محددة.</div>';}else{t.innerText="👁️ تفعيل مشاهد - 35$";b.innerHTML='<div class="info-list">✅ مناطق الطلب والعرض<br>✅ إشارات الشراء والبيع<br>✅ عداد السيولة<br>✅ تحديث لحظي<br>✅ مشاهدة كافة المحتوى<br>❌ مشاركة تحليل</div><div class="info-note">⚠️ ملاحظة: يمكن حظر المشاهد والإبلاغ عنه في حال مخالفة قواعد المحادثة أو الإساءة للمجتمع. لا يمكن للمشاهد نشر التحليل.</div>';}m.classList.add("show");}
+function getSubscriptionDeviceId(){let id="";try{id=localStorage.getItem("gold_market_subscriber_id")||"";if(!id){id="gm-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);localStorage.setItem("gold_market_subscriber_id",id)}}catch(e){id="gm-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12)}return id;}
+async function sendSubscriptionRequest(){
+  if(!selectedVipTier){alert("اختر الباقة أولاً");return;}
+  const profile=(typeof getProfile==="function"?getProfile():null)||{};
+  const name=(profile.name||"مشترك").trim();
+  const tier=selectedVipTier;
+  const amount=tier==="analyst"?50:35;
+  const txHash=(await appPrompt("ارسل رمز الحوالة TX Hash")||"").trim();
+  if(!txHash){alert("يرجى إدخال رمز الحوالة");return;}
+  const deviceId=getSubscriptionDeviceId();
+  const btn=document.getElementById("vipSendBtn");
+  const status=document.getElementById("vipRequestStatus");
+  if(btn){btn.disabled=true;btn.textContent="جارٍ إرسال الطلب...";}
+  if(status)status.textContent="تم إرسال طلبك - بانتظار موافقة الأدمن...";
+  try{
+    await fbDB.ref('gold-market/vip-requests').push({deviceId:deviceId,name:name,tier:tier,amount:amount,txHash:txHash,time:Date.now(),status:'pending'});
+    alert("✅ تم إرسال طلبك بنجاح\n\nرح نراجع الحوالة ونفعل اشتراكك - بس ينفعل رح يوصلك تنبيه وتتحدث الصفحة تلقائياً.");
+    if(btn){btn.disabled=false;btn.textContent="بانتظار الموافقة...";}
+    fbDB.ref('gold-market/vip-approved/'+deviceId).on('value',function(snap){
+      var v=snap.val(); if(!v) return;
+      localStorage.setItem('stock001_tier',v.tier);
+      localStorage.setItem('stock001_vip_until',String(v.expiresAt));
+      localStorage.setItem('vipActive','1');
+      localStorage.setItem('vipTier',v.tier);
+      alert("✅ تمت الموافقة بنجاح - أهلاً فيك بـ VIP 🎉");
+      location.reload();
+    });
+  }catch(e){ console.error(e); alert("تعذر إرسال الطلب - تحقق من الإنترنت"); if(btn){btn.disabled=false;btn.textContent="تم إرسال الحوالة";} }
+}
+function openVipInfo(tier){
+ const m=document.getElementById("vipInfoModal");
+ const t=document.getElementById("vipInfoTitle");
+ const b=document.getElementById("vipInfoBody");
+ if(tier==="analyst"){
+  t.innerText="📉 مميزات حساب المحلل";
+  b.innerHTML='<div class="info-mot">حساب مخصص لمن يريد تقديم تحليلاته وبناء حضوره داخل مجتمع GOLD MARKET.</div><div class="info-list">✅ جميع مزايا VIP<br>📊 نشر التحليل للعام<br>📸 مشاركة صورة التحليل في التشات<br>🏅 صفة وشارة محلل معتمد بجانب الاسم<br>✨ إبراز دورك ومحتواك أمام الأعضاء</div><div class="info-note">🔒 حصانة المحلل: لا يستطيع الأعضاء حظر المحلل، دعماً لدوره في تقديم التحليل والمحتوى. وتبقى للإدارة صلاحية كتمه عند مخالفة قواعد المنصة أو إساءة الاستخدام.</div>';
+ }else{
+  t.innerText="👑 مميزات حساب VIP";
+  b.innerHTML='<div class="info-list">✅ مشاهدة مناطق العرض والطلب<br>✅ إشارات الشراء والبيع<br>✅ استخدام عداد السيولة<br>✅ متابعة التحديثات اللحظية<br>✅ مشاهدة محتوى المحللين والتحليلات<br>❌ لا يتيح نشر التحليل أو مشاركته</div><div class="info-note">حساب مخصص لمتابعة السوق والاستفادة من أدوات ومحتوى المنصة. تسري عليه قواعد المحادثة وإجراءات الحظر والإبلاغ المعتادة.</div>';
+ }
+ m.classList.add("show");
+}
 function closeVipInfo(){document.getElementById("vipInfoModal").classList.remove("show");}
 let myProfile=null,tmpGender="",tmpPhoto="";
 function getProfile(){try{const s=localStorage.getItem("stock001_profile");if(!s)return null;const p=JSON.parse(s);if(!p||!p.name)return null;return p;}catch(e){return null}}
@@ -306,7 +391,7 @@ function setGender(g){tmpGender=g;document.getElementById("genderFemale").classL
 function onProfilePhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{tmpPhoto=r.result;const av=document.getElementById("profileAvatar");if(av)av.innerHTML='<img src="'+tmpPhoto+'"><span class="profile-cam">📷</span>';};r.readAsDataURL(f);}
 function toggleProfile(force){if(isDeviceBanned()){alert("التشات مقفول عندك لمدة "+deviceBanDaysLeft()+" يوم - لا يمكنك فتح حساب جديد قبل انتهاء الحظر");return;}const o=document.getElementById("profileOverlay");let show;if(typeof force==="boolean"){show=force;}else{show=!o.classList.contains("show");}if(show){const p=getProfile();tmpGender=p?p.gender:"";tmpPhoto=p?p.photo:"";document.getElementById("profileNameInput").value=p?p.name:"";document.getElementById("genderFemale").classList.toggle("active",tmpGender==="female");document.getElementById("genderMale").classList.toggle("active",tmpGender==="male");const av=document.getElementById("profileAvatar");if(av){if(tmpPhoto){av.innerHTML='<img src="'+tmpPhoto+'"><span class="profile-cam">📷</span>';}else{av.innerHTML=(tmpGender==="female"?"👩":tmpGender==="male"?"👨":"👤")+'<span class="profile-cam">📷</span>';}}}o.classList.toggle("show",show);}
 function saveProfile(){if(isDeviceBanned()){alert("التشات مقفول عندك لمدة "+deviceBanDaysLeft()+" يوم - لا يمكنك فتح حساب جديد");return;}const name=(document.getElementById("profileNameInput").value||"").trim();if(!name){alert("اكتب اسمك");return;}if(!tmpGender){alert("اختار أنثى أو ذكر");return;}if(isUserBanned(name)){const b=getBan(name);const d=new Date(b.until);alert("أنت محظور من التشات حتى "+d.toLocaleDateString("ar")+" - تم حظر "+name);return;}const p={name:name,gender:tmpGender,photo:tmpPhoto||""};try{localStorage.setItem("stock001_profile",JSON.stringify(p));}catch(e){}myProfile=p;updateProfileUI();toggleProfile(false);const o=document.getElementById("chatOverlay");o.classList.add("show");document.getElementById("chatBtn").classList.remove("has-new");setTimeout(()=>{const inp=document.getElementById("chatInput");if(inp)inp.focus();},100);}
-function deleteProfile(){if(isDeviceBanned()){alert("لا يمكنك حذف الحساب للتحايل على الحظر - التشات مقفول لمدة "+deviceBanDaysLeft()+" يوم");return;}if(!confirm("بدك تحذف حسابك نهائياً؟"))return;try{localStorage.removeItem("stock001_profile");}catch(e){}myProfile=null;tmpGender="";tmpPhoto="";const msgs=document.getElementById("chatMsgs");if(msgs)msgs.innerHTML="";updateProfileUI();document.getElementById("profileOverlay").classList.remove("show");document.getElementById("chatOverlay").classList.remove("show");document.getElementById("chatBtn").classList.remove("has-new");try{window.close();}catch(e){}setTimeout(()=>{try{window.close();}catch(e){}},200);}
+async function deleteProfile(){if(isDeviceBanned()){alert("لا يمكنك حذف الحساب للتحايل على الحظر - التشات مقفول لمدة "+deviceBanDaysLeft()+" يوم");return;}if(!await appConfirm("بدك تحذف حسابك نهائياً؟"))return;try{localStorage.removeItem("stock001_profile");}catch(e){}myProfile=null;tmpGender="";tmpPhoto="";const msgs=document.getElementById("chatMsgs");if(msgs)msgs.innerHTML="";updateProfileUI();document.getElementById("profileOverlay").classList.remove("show");document.getElementById("chatOverlay").classList.remove("show");document.getElementById("chatBtn").classList.remove("has-new");try{window.close();}catch(e){}setTimeout(()=>{try{window.close();}catch(e){}},200);}
 function getBlocks(){try{return JSON.parse(localStorage.getItem("stock001_blocks")||"[]")}catch(e){return []}}
 function getBans(){try{return JSON.parse(localStorage.getItem("stock001_bans")||"[]")}catch(e){return []}}
 function getBan(name){const bans=getBans();return bans.find(b=>b.name===name&&b.until>Date.now())||null}
@@ -347,32 +432,407 @@ function toggleReaction(msgId,emoji){if(!msgReactions[msgId])msgReactions[msgId]
 function renderReactions(msgId){const wrap=document.querySelector('.chat-msg-wrap[data-msg-id="'+msgId+'"]');if(!wrap)return;let box=wrap.querySelector(".chat-reactions");if(!box)return;box.innerHTML="";const r=msgReactions[msgId];if(!r)return;Object.keys(r.counts||{}).forEach(em=>{const c=r.counts[em];if(!c)return;const pill=document.createElement("div");pill.className="chat-reaction-pill"+(r.mine===em?" mine":"");pill.innerHTML=em+" <span>"+c+"</span>";pill.onclick=(e)=>{e.stopPropagation();toggleReaction(msgId,em);};box.appendChild(pill);});}
 function bindReactionLongPress(bubbleEl,msgId,senderName,text,isMe){let t=null,moved=false,sx=0,sy=0;bubbleEl.addEventListener("pointerdown",e=>{moved=false;sx=e.clientX;sy=e.clientY;t=setTimeout(()=>{if(!moved)openReactionPicker(msgId,senderName,text,isMe);},450);});bubbleEl.addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>10){moved=true;if(t)clearTimeout(t);}});bubbleEl.addEventListener("pointerup",()=>{if(t)clearTimeout(t);});bubbleEl.addEventListener("pointerleave",()=>{if(t)clearTimeout(t);});bubbleEl.addEventListener("contextmenu",e=>{e.preventDefault();openReactionPicker(msgId,senderName,text,isMe);});}
 function isChartImageData(t){return typeof t==="string"&&t.indexOf("data:image/")==0;}
-function captureChartImage(){try{const shareBar=document.getElementById("shareBar");const wasShare=shareBar.classList.contains("show");shareBar.classList.remove("show");const w=document.getElementById("wrap");const rect=w.getBoundingClientRect();const out=document.createElement("canvas");out.width=Math.max(200,Math.floor(rect.width));out.height=Math.max(200,Math.floor(rect.height));const octx=out.getContext("2d");octx.fillStyle="#0a0e17";octx.fillRect(0,0,out.width,out.height);const canvases=w.querySelectorAll("canvas");canvases.forEach(cv=>{if(cv.id==="zones"||cv.id==="draw"){try{octx.drawImage(cv,0,0);}catch(e){}return;}try{const r=cv.getBoundingClientRect();const dx=r.left-rect.left;const dy=r.top-rect.top;octx.drawImage(cv,dx,dy,r.width,r.height);}catch(e){}});if(wasShare)shareBar.classList.add("show");return out.toDataURL("image/png");}catch(e){return null;}}
-let pendingShareAnalysis=false;
-function startShareAnalysis(){if(isDeviceBanned()){alert("التشات مقفول عندك لمدة "+deviceBanDaysLeft()+" يوم");return;}if(myProfile&&isUserBanned(myProfile.name)){alert("أنت محظور من التشات لمدة 15 يوم");return;}if(!hasProfile()){toggleProfile(true);return;}if(!isAnalyst()){alert("مشاركة التحليل للمحللين فقط - فعّل VIP محلل 50$ من خانة VIP");toggleVIP(true);return;}if(isIamMuted()){alert("تم كتم مشاركتك بسبب كثرة الابلاغات عليك يبدو أنك تسيئ للمجتمع.\nما فيك تشارك تحليل وانت مكتوم، بس فيك تقرا وتتفاعل.");return;}pendingShareAnalysis=true;document.getElementById("chatOverlay").classList.remove("show");document.getElementById("shareBar").classList.add("show");}
-function cancelShareAnalysis(){pendingShareAnalysis=false;document.getElementById("shareBar").classList.remove("show");updateShareBtn();}
-function confirmShareAnalysis(){if(!pendingShareAnalysis)return;document.getElementById("shareBar").classList.remove("show");const img=captureChartImage();pendingShareAnalysis=false;if(!img)return;const reply=pendingReply?{senderName:pendingReply.senderName,text:pendingReply.text}:null;addChatMsg(img,true,null,reply);cancelReply();toggleChat(true);}
+function captureChartImage(){try{const shareBar=document.getElementById("shareBar");const wasShare=shareBar.classList.contains("show");shareBar.classList.remove("show");const w=document.getElementById("wrap");const rect=w.getBoundingClientRect();const scale=Math.min(1,1200/Math.max(rect.width,rect.height));const out=document.createElement("canvas");out.width=Math.max(200,Math.floor(rect.width*scale));out.height=Math.max(200,Math.floor(rect.height*scale));const octx=out.getContext("2d");octx.fillStyle="#0a0e17";octx.fillRect(0,0,out.width,out.height);octx.scale(scale,scale);const canvases=w.querySelectorAll("canvas");canvases.forEach(cv=>{if(cv.id==="zones"||cv.id==="draw"){try{octx.drawImage(cv,0,0);}catch(e){}return;}try{const r=cv.getBoundingClientRect();const dx=r.left-rect.left;const dy=r.top-rect.top;octx.drawImage(cv,dx,dy,r.width,r.height);}catch(e){}});if(wasShare)shareBar.classList.add("show");return out.toDataURL("image/jpeg",0.68);}catch(e){console.error("Chart capture error:",e);return null;}}
+let pendingShareAnalysis=false,pendingChartAnalysisImage="",publishingChartAnalysis=false;
+function resetAnalysisShareDialog(){const overlay=document.getElementById("analysisShareOverlay");const input=document.getElementById("analysisShareText");const submit=document.getElementById("analysisShareSubmit");if(overlay)overlay.classList.remove("show");if(input)input.value="";if(submit){submit.disabled=false;submit.textContent="مشاركة التحليل";submit.classList.remove("is-loading");}publishingChartAnalysis=false;}
+function startShareAnalysis(){if(isDeviceBanned()){alert("التشات مقفول عندك لمدة "+deviceBanDaysLeft()+" يوم");return;}if(myProfile&&isUserBanned(myProfile.name)){alert("أنت محظور من التشات لمدة 15 يوم");return;}if(!hasProfile()){toggleProfile(true);return;}if(!isAnalyst()){alert("مشاركة التحليل للمحللين فقط - فعّل VIP محلل 50$ من خانة VIP");toggleVIP(true);return;}if(isIamMuted()){alert("تم كتم مشاركتك بسبب كثرة الابلاغات عليك يبدو أنك تسيئ للمجتمع.\nما فيك تشارك تحليل وانت مكتوم، بس فيك تقرا وتتفاعل.");return;}resetAnalysisShareDialog();pendingShareAnalysis=true;pendingChartAnalysisImage="";document.getElementById("chatOverlay").classList.remove("show");document.getElementById("shareBar").classList.add("show");}
+function cancelShareAnalysis(){pendingShareAnalysis=false;pendingChartAnalysisImage="";document.getElementById("shareBar").classList.remove("show");resetAnalysisShareDialog();updateShareBtn();}
+function confirmShareAnalysis(){if(!pendingShareAnalysis)return;document.getElementById("shareBar").classList.remove("show");pendingChartAnalysisImage=captureChartImage()||"";if(!pendingChartAnalysisImage){pendingShareAnalysis=false;resetAnalysisShareDialog();return;}resetAnalysisShareDialog();const overlay=document.getElementById("analysisShareOverlay");const input=document.getElementById("analysisShareText");overlay.classList.add("show");setTimeout(()=>{if(input)input.focus();},120);}
+function cancelAnalysisShareDialog(){pendingShareAnalysis=false;pendingChartAnalysisImage="";resetAnalysisShareDialog();updateShareBtn();}
+function publishChartAnalysis(){if(!pendingShareAnalysis||!pendingChartAnalysisImage||publishingChartAnalysis)return;const analysis=(document.getElementById("analysisShareText").value||"").trim();if(!analysis){alert("يرجى كتابة تحليلك قبل المشاركة");document.getElementById("analysisShareText").focus();return;}const img=pendingChartAnalysisImage;const submit=document.getElementById("analysisShareSubmit");publishingChartAnalysis=true;if(submit){submit.disabled=true;submit.textContent="مشاركة التحليل";}document.getElementById("analysisShareOverlay").classList.remove("show");pendingShareAnalysis=false;pendingChartAnalysisImage="";const reply=pendingReply?{senderName:pendingReply.senderName,text:pendingReply.text}:null;addChatMsg(img,true,null,reply,analysis);if(window.sendChatRecordToFirebase){try{const sendResult=window.sendChatRecordToFirebase(img,analysis);if(sendResult&&typeof sendResult.catch==="function"){sendResult.catch(function(err){console.error("Firebase analysis upload error:",err);alert("ظهرت مشكلة في إرسال التحليل إلى بقية المستخدمين. تحقق من اتصال Firebase وصلاحيات قاعدة البيانات.");});}}catch(err){console.error("Firebase analysis upload error:",err);alert("ظهرت مشكلة في إرسال التحليل إلى بقية المستخدمين. تحقق من اتصال Firebase وصلاحيات قاعدة البيانات.");}}cancelReply();resetAnalysisShareDialog();toggleChat(true);updateShareBtn();}
 function toggleChat(force){const o=document.getElementById("chatOverlay");const btn=document.getElementById("chatBtn");let show;if(typeof force==="boolean"){show=force;}else{show=!o.classList.contains("show");}if(show&&isDeviceBanned()){alert("التشات مقفول عندك لمدة "+deviceBanDaysLeft()+" يوم - زر الجرس مقفول، لا يمكنك فتح حساب جديد");updateBellLock();return;}if(show&&!hasProfile()){toggleProfile(true);return;}if(show&&myProfile&&isUserBanned(myProfile.name)){lockDeviceFor15Days(myProfile.name);alert("أنت محظور من التشات - تم حظر "+myProfile.name+" لمدة 15 يوم - زر الجرس مقفول");return;}o.classList.toggle("show",show);if(show){btn.classList.remove("has-new");document.getElementById("tfMenu").classList.remove("show");document.getElementById("toolsMenu").classList.remove("show");document.getElementById("camMenu").classList.remove("show");document.getElementById("aboutOverlay").classList.remove("show");document.getElementById("vipOverlay").classList.remove("show");document.getElementById("hlineBox").classList.remove("show");setTimeout(()=>{const inp=document.getElementById("chatInput");if(inp)inp.focus();},100);}else{document.getElementById("profileOverlay").classList.remove("show");}}
-function addChatMsg(text,me,sender,reply){const box=document.getElementById("chatMsgs");let s=sender;if(!s){if(me){s={id:"me",name:(myProfile&&myProfile.name)||"أنت",photo:(myProfile&&myProfile.photo)||"",gender:(myProfile&&myProfile.gender)||"male",isMe:true};}else{s={id:"demo-1",name:"عضو",photo:"",gender:"male",isMe:false};}}if(!me&&getBlockedIds().indexOf(s.id)!==-1)return;if(!me&&isUserBanned(s.name))return;msgCounter++;const msgId="msg-"+Date.now()+"-"+msgCounter;const wrap=document.createElement("div");wrap.className="chat-msg-wrap "+(me?"me":"other");wrap.dataset.senderId=s.id;wrap.dataset.msgId=msgId;wrap.dataset.isMe=me?"1":"0";const av=document.createElement("div");av.className="chat-msg-avatar";if(s.photo){const im=document.createElement("img");im.src=s.photo;av.appendChild(im);}else{av.innerText=s.gender==="female"?"👩":"👨";}bindAvatarBlock(av,s);const col=document.createElement("div");col.className="chat-msg-col";const d=document.createElement("div");d.className="chat-msg "+(me?"me":"other");if(reply){const q=document.createElement("div");q.className="chat-reply-quote";const qb=document.createElement("b");qb.innerText=reply.senderName;const qs=document.createElement("span");qs.innerText=reply.text.length>80?reply.text.slice(0,80)+"...":reply.text;q.appendChild(qb);q.appendChild(qs);d.appendChild(q);}const n=document.createElement("div");n.className="chat-msg-name";n.innerText=s.name;if(me&&isAnalyst()){const b=document.createElement("span");b.style.cssText="background:#f5c518;color:#000;font-size:9px;font-weight:900;padding:2px 6px;border-radius:10px;margin-inline-start:4px";b.innerText="📉 محلل";n.appendChild(b);}d.appendChild(n);const isImg=isChartImageData(text);if(isImg){const im=document.createElement("img");im.className="chat-msg-img";im.src=text;im.alt="صورة التشارت";im.onclick=(e)=>{e.stopPropagation();openImageViewer(text);};d.appendChild(im);const cap=document.createElement("div");cap.style.fontSize="11px";cap.style.opacity=".8";cap.innerText="📊 صورة التشارت والتحليل - اضغط للتكبير";d.appendChild(cap);bindReactionLongPress(d,msgId,s.name,"📊 صورة التشارت",me);}else{const t=document.createElement("span");t.innerText=text;d.appendChild(t);bindReactionLongPress(d,msgId,s.name,text,me);}const reactBox=document.createElement("div");reactBox.className="chat-reactions";col.appendChild(d);col.appendChild(reactBox);wrap.appendChild(av);wrap.appendChild(col);box.appendChild(wrap);box.scrollTop=box.scrollHeight;if(!me){const o=document.getElementById("chatOverlay");if(!o.classList.contains("show")){document.getElementById("chatBtn").classList.add("has-new");}}}
-function sendChat(){const inp=document.getElementById("chatInput");const t=(inp.value||"").trim();if(!t)return;if(isDeviceBanned()){alert("التشات مقفول عندك لمدة "+deviceBanDaysLeft()+" يوم");return;}if(myProfile&&isUserBanned(myProfile.name)){alert("أنت محظور من التشات لمدة 15 يوم");return;}if(isIamMuted()){alert("تم كتم مشاركتك بسبب كثرة الابلاغات عليك يبدو أنك تسيئ للمجتمع.\nما فيك تكتب، بس فيك تقرا وتتفاعل بـ 📉");return;}const reply=pendingReply?{senderName:pendingReply.senderName,text:pendingReply.text}:null;addChatMsg(t,true,null,reply);inp.value="";cancelReply();}
+function addChatMsg(text,me,sender,reply,analysisText){const box=document.getElementById("chatMsgs");let s=sender;if(!s){if(me){s={id:"me",name:(myProfile&&myProfile.name)||"أنت",photo:(myProfile&&myProfile.photo)||"",gender:(myProfile&&myProfile.gender)||"male",isMe:true,isAnalyst:isAnalyst()};}else{s={id:"demo-1",name:"عضو",photo:"",gender:"male",isMe:false,isAnalyst:false};}}const senderIsAnalyst=!!(s.isAnalyst||s.role==="analyst"||(me&&isAnalyst()));if(!me&&getBlockedIds().indexOf(s.id)!==-1)return;if(!me&&isUserBanned(s.name))return;msgCounter++;const msgId="msg-"+Date.now()+"-"+msgCounter;const wrap=document.createElement("div");wrap.className="chat-msg-wrap "+(me?"me":"other");wrap.dataset.senderId=s.id;wrap.dataset.msgId=msgId;wrap.dataset.isMe=me?"1":"0";const av=document.createElement("div");av.className="chat-msg-avatar";if(s.photo){const im=document.createElement("img");im.src=s.photo;av.appendChild(im);}else{av.innerText=s.gender==="female"?"👩":"👨";}bindAvatarBlock(av,s);const col=document.createElement("div");col.className="chat-msg-col";const d=document.createElement("div");d.className="chat-msg "+(me?"me":"other");const bubblePalette=[{bg:"rgba(56,189,248,.16)",border:"rgba(56,189,248,.38)",name:"#7dd3fc"},{bg:"rgba(129,140,248,.16)",border:"rgba(129,140,248,.38)",name:"#a5b4fc"},{bg:"rgba(45,212,191,.15)",border:"rgba(45,212,191,.36)",name:"#5eead4"},{bg:"rgba(167,139,250,.16)",border:"rgba(167,139,250,.38)",name:"#c4b5fd"},{bg:"rgba(96,165,250,.16)",border:"rgba(96,165,250,.38)",name:"#93c5fd"},{bg:"rgba(52,211,153,.15)",border:"rgba(52,211,153,.36)",name:"#6ee7b7"}];const colorKey=String(s.colorId||s.id||s.name||"member");let colorHash=0;for(let ci=0;ci<colorKey.length;ci++)colorHash=(colorHash*31+colorKey.charCodeAt(ci))>>>0;const bubbleColor=bubblePalette[colorHash%bubblePalette.length];d.style.setProperty("--bubble-bg",bubbleColor.bg);d.style.setProperty("--bubble-border",bubbleColor.border);d.style.setProperty("--bubble-name",bubbleColor.name);if(reply){const q=document.createElement("div");q.className="chat-reply-quote";const qb=document.createElement("b");qb.innerText=reply.senderName;const qs=document.createElement("span");qs.innerText=reply.text.length>80?reply.text.slice(0,80)+"...":reply.text;q.appendChild(qb);q.appendChild(qs);d.appendChild(q);}const n=document.createElement("div");n.className="chat-msg-name";const nameText=document.createElement("span");nameText.innerText=s.name;n.appendChild(nameText);if(senderIsAnalyst){const role=document.createElement("span");role.className="analyst-role";role.innerText="محلل";n.appendChild(role);const badge=document.createElement("span");badge.className="analyst-badge";badge.setAttribute("aria-label","شارة محلل");badge.setAttribute("title","محلل");n.appendChild(badge);}d.appendChild(n);const isImg=isChartImageData(text);if(isImg){const im=document.createElement("img");im.className="chat-msg-img";im.src=text;im.alt="صورة التشارت";im.onclick=(e)=>{e.stopPropagation();openImageViewer(text);};d.appendChild(im);if(analysisText){const analysis=document.createElement("div");analysis.className="chat-analysis-caption";analysis.style.cssText="margin-top:8px;padding:8px 10px;border-radius:10px;background:#0a0e1766;border:1px solid #f5c51844;color:#f8fafc;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word";analysis.innerText=analysisText;d.appendChild(analysis);}bindReactionLongPress(d,msgId,s.name,analysisText||"📊 صورة التشارت",me);}else{const t=document.createElement("span");t.innerText=text;d.appendChild(t);bindReactionLongPress(d,msgId,s.name,text,me);}const reactBox=document.createElement("div");reactBox.className="chat-reactions";col.appendChild(d);col.appendChild(reactBox);wrap.appendChild(av);wrap.appendChild(col);box.appendChild(wrap);box.scrollTop=box.scrollHeight;if(!me){const o=document.getElementById("chatOverlay");if(!o.classList.contains("show")){document.getElementById("chatBtn").classList.add("has-new");}}}
+function sendChat(){const inp=document.getElementById("chatInput");const t=(inp.value||"").trim();if(!t)return;if(isDeviceBanned()){alert("التشات مقفول عندك لمدة "+deviceBanDaysLeft()+" يوم");return;}if(myProfile&&isUserBanned(myProfile.name)){alert("أنت محظور من التشات لمدة 15 يوم");return;}if(isIamMuted()){alert("تم كتم مشاركتك بسبب كثرة الابلاغات عليك يبدو أنك تسيئ للمجتمع.\nما فيك تكتب، بس فيك تقرا وتتفاعل بـ 📉");return;}const reply=pendingReply?{senderName:pendingReply.senderName,text:pendingReply.text}:null;addChatMsg(t,true,null,reply);inp.value="";cancelReply();setTimeout(()=>{const chat=document.getElementById("chatOverlay");if(chat&&chat.classList.contains("show")){try{inp.focus({preventScroll:true});}catch(e){inp.focus();}}},60);}
 function simulateChatMsg(text,sender,reply){addChatMsg(text||"رسالة جديدة 💬",false,sender,reply);}
 let currentTF="H1",candles=[],boxes=[],signals=[];
 let refreshTimer=null,loading=false,lastRequest=0,apiToken="";
 let drawings=[],curTool="off",isDrawing=false;
+setInterval(()=>{try{if(typeof dCanvas!=="undefined"&&dCanvas)dCanvas.style.pointerEvents=(curTool==="off"?"none":"auto");}catch(e){}},200);
 let startX=0,startY=0,curX=0,curY=0,curPoints=[];
 let hlines=[],fibs=[],fibPreview=null,draggingFib=null,draggingHline=null;
 let priceChannel=null;let channelEnabled=false;
 let selected=null;let selectedHlineColor="#22c55e";
 let trendStart=null,trendEnd=null;
 let draggingTrend=null,dragMode=null,lastDragPt=null,dragMoved=false;
-let mediaRecorder=null,recordedChunks=[],screenStream=null,camStream=null,lastBlob=null;
+let mediaRecorder=null,recordedChunks=[],screenStream=null,camStream=null,recordingStream=null,lastBlob=null;
+let selfieTimer=null,selfieStartedAt=0;
 function toggleAbout(force){const o=document.getElementById("aboutOverlay");if(typeof force==="boolean"){o.classList.toggle("show",force);return;}o.classList.toggle("show");document.getElementById("tfMenu").classList.remove("show");document.getElementById("toolsMenu").classList.remove("show");document.getElementById("camMenu").classList.remove("show");document.getElementById("vipOverlay").classList.remove("show");document.getElementById("chatOverlay").classList.remove("show");document.getElementById("hlineBox").classList.remove("show");}
-function toggleCamMenu(){document.getElementById("camMenu").classList.toggle("show");document.getElementById("tfMenu").classList.remove("show");document.getElementById("toolsMenu").classList.remove("show");document.getElementById("aboutOverlay").classList.remove("show");document.getElementById("vipOverlay").classList.remove("show");document.getElementById("chatOverlay").classList.remove("show");document.getElementById("hlineBox").classList.remove("show");}
-async function startScreenRecord(){document.getElementById("camMenu").classList.remove("show");try{screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});recordedChunks=[];mediaRecorder=new MediaRecorder(screenStream,{mimeType:"video/webm;codecs=vp9"});mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recordedChunks.push(e.data);};mediaRecorder.onstop=finishRecording;mediaRecorder.start(1000);document.getElementById("camBtn").classList.add("rec");document.getElementById("camBtn").innerText="⏹️";document.getElementById("stopBtn").style.display="flex";document.getElementById("saveBtn").style.display="none";document.getElementById("recBadge").style.display="block";}catch(e){alert("الغيت التسجيل أو المتصفح ما بيدعمو");}}
-async function startVideoRecord(){document.getElementById("camMenu").classList.remove("show");try{screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});if(!camStream){camStream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:320},audio:false});document.getElementById("facecam").srcObject=camStream;document.getElementById("facecam").style.display="block";}recordedChunks=[];mediaRecorder=new MediaRecorder(screenStream,{mimeType:"video/webm;codecs=vp9"});mediaRecorder.ondataavailable=e=>{if(e.data.size>0)recordedChunks.push(e.data);};mediaRecorder.onstop=finishRecording;mediaRecorder.start(1000);document.getElementById("camBtn").classList.add("rec");document.getElementById("camBtn").innerText="⏹️";document.getElementById("stopBtn").style.display="flex";document.getElementById("saveBtn").style.display="none";document.getElementById("recBadge").style.display="block";}catch(e){alert("ما قدرنا نبدأ التسجيل: "+e.message);}}
-function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=="inactive")mediaRecorder.stop();if(screenStream)screenStream.getTracks().forEach(t=>t.stop());document.getElementById("camBtn").classList.remove("rec");document.getElementById("camBtn").innerText="📷";document.getElementById("stopBtn").style.display="none";document.getElementById("recBadge").style.display="none";document.getElementById("camMenu").classList.remove("show");}
-function finishRecording(){if(!recordedChunks.length)return;lastBlob=new Blob(recordedChunks,{type:"video/webm"});const url=URL.createObjectURL(lastBlob);const a=document.createElement("a");a.href=url;a.download="Stock001-XAUUSD-"+Date.now()+".webm";a.click();document.getElementById("saveBtn").style.display="flex";document.getElementById("camMenu").classList.add("show");setTimeout(()=>URL.revokeObjectURL(url),5000);}
-async function saveToStudio(){if(!lastBlob)return;const file=new File([lastBlob],"Stock001.mp4",{type:"video/webm"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Stock001"});return;}catch(e){}}const url=URL.createObjectURL(lastBlob);const a=document.createElement("a");a.href=url;a.download="Stock001.mp4";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);}
+function toggleCamMenu(){const menu=document.getElementById("camMenu");if(!menu)return;menu.classList.toggle("show");document.getElementById("tfMenu").classList.remove("show");document.getElementById("toolsMenu").classList.remove("show");document.getElementById("aboutOverlay").classList.remove("show");document.getElementById("vipOverlay").classList.remove("show");document.getElementById("chatOverlay").classList.remove("show");document.getElementById("hlineBox").classList.remove("show");}
+function handleCamButtonClick(){if(mediaRecorder&&mediaRecorder.state!=="inactive"){stopRecording();return;}toggleCamMenu();}
+function formatSelfieTime(totalSeconds){
+  const m=Math.floor(totalSeconds/60);
+  const sec=totalSeconds%60;
+  return String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+function updateSelfieTimer(){
+  const btn=document.getElementById("camBtn");
+  if(!btn||!selfieStartedAt)return;
+  const elapsed=Math.floor((Date.now()-selfieStartedAt)/1000);
+  btn.innerText="📹 "+formatSelfieTime(elapsed);
+}
+function startSelfieTimer(){
+  clearInterval(selfieTimer);
+  selfieStartedAt=Date.now();
+  const btn=document.getElementById("camBtn");
+  if(btn){btn.classList.add("selfie-live");btn.classList.add("rec");}
+  updateSelfieTimer();
+  selfieTimer=setInterval(updateSelfieTimer,1000);
+}
+function stopSelfieTimer(){
+  clearInterval(selfieTimer);
+  selfieTimer=null;
+  selfieStartedAt=0;
+  const btn=document.getElementById("camBtn");
+  if(btn){btn.classList.remove("selfie-live");}
+}
+async function startSelfiePreview(){
+  const menu=document.getElementById("camMenu");
+  const video=document.getElementById("facecam");
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      throw new Error("افتح التطبيق عبر HTTPS أو متصفح يدعم الكاميرا");
+    }
+
+    // نطلب الكاميرا أولاً ونُظهرها فوراً، قبل انتظار صلاحية الميكروفون.
+    // هذا يمنع بقاء الكاميرا مخفية أثناء ظهور طلب RECORD_AUDIO.
+    if(!camStream){
+      let videoStream=null;
+
+      try{
+        videoStream=await navigator.mediaDevices.getUserMedia({
+          video:{
+            facingMode:{ideal:"user"},
+            width:{ideal:640},
+            height:{ideal:640}
+          },
+          audio:false
+        });
+      }catch(e){
+        throw new Error("تعذر الوصول إلى الكاميرا. تأكد من منح التطبيق صلاحية الكاميرا.");
+      }
+
+      // نعرض السيلفي مباشرة بعد نجاح الكاميرا.
+      camStream=videoStream;
+      video.srcObject=camStream;
+      video.classList.add("active");
+      video.style.display="block";
+
+      try{
+        await video.play();
+      }catch(e){
+        // بعض WebView/Android قد يحتاج استدعاء play بعد تثبيت srcObject.
+        video.muted=true;
+        video.setAttribute("muted","");
+        video.setAttribute("playsinline","");
+        await video.play();
+      }
+
+      if(menu)menu.classList.remove("show");
+      startSelfieTimer();
+
+      // الميكروفون يُطلب بعد ظهور الكاميرا.
+      // إذا رفض المستخدم الميكروفون تبقى الكاميرا تعمل بشكل طبيعي.
+      try{
+        const audioStream=await navigator.mediaDevices.getUserMedia({
+          audio:{
+            echoCancellation:true,
+            noiseSuppression:true,
+            autoGainControl:true
+          },
+          video:false
+        });
+
+        if(audioStream){
+          audioStream.getAudioTracks().forEach(track=>{
+            if(camStream)camStream.addTrack(track);
+          });
+        }
+      }catch(e){
+        console.warn("الميكروفون غير متاح، ستبقى الكاميرا تعمل:",e);
+      }
+    }else{
+      video.srcObject=camStream;
+      video.classList.add("active");
+      video.style.display="block";
+      await video.play();
+      if(menu)menu.classList.remove("show");
+      startSelfieTimer();
+    }
+  }catch(e){
+    console.error("Selfie camera error:",e);
+    alert("تعذر تشغيل الكاميرا: "+(e.message||e));
+  }
+}
+
+function stopSelfiePreview(){
+  stopSelfieTimer();
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+  const video=document.getElementById("facecam");
+  video.pause();
+  video.srcObject=null;
+  video.classList.remove("active");
+  video.style.display="none";
+  document.getElementById("camMenu").classList.remove("show");
+  const btn=document.getElementById("camBtn");
+  btn.classList.remove("rec");
+  btn.innerText="📷";
+}
+
+(function enableFacecamDrag(){
+  const v=document.getElementById("facecam");
+  if(!v)return;
+  let drag=false,offsetX=0,offsetY=0;
+  v.addEventListener("pointerdown",e=>{
+    drag=true;
+    const parent=document.getElementById("wrap").getBoundingClientRect();
+    const r=v.getBoundingClientRect();
+    offsetX=e.clientX-r.left;
+    offsetY=e.clientY-r.top;
+    v.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  v.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const parent=document.getElementById("wrap").getBoundingClientRect();
+    const x=Math.max(0,Math.min(parent.width-v.offsetWidth,e.clientX-parent.left-offsetX));
+    const y=Math.max(0,Math.min(parent.height-v.offsetHeight,e.clientY-parent.top-offsetY));
+    v.style.left=x+"px";
+    v.style.top=y+"px";
+    v.style.right="auto";
+    v.style.bottom="auto";
+  });
+  const stopDrag=()=>{drag=false;};
+  v.addEventListener("pointerup",stopDrag);
+  v.addEventListener("pointercancel",stopDrag);
+})();
+function recordingSupported(){
+  return !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia && window.MediaRecorder);
+}
+function setRecordingButton(active){
+  const btn=document.getElementById("camBtn");
+  if(!btn)return;
+  btn.classList.toggle("rec",!!active);
+  btn.classList.toggle("selfie-live",!!active);
+  btn.innerText=active?"⏹️":"📷";
+  const badge=document.getElementById("recBadge");
+  if(badge)badge.style.display=active?"block":"none";
+}
+function prepareRecorder(stream){
+  recordedChunks=[];
+  lastBlob=null;
+  const mimeCandidates=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+  let mimeType="";
+  try{mimeType=mimeCandidates.find(type=>MediaRecorder.isTypeSupported(type))||"";}catch(e){}
+  mediaRecorder=mimeType?new MediaRecorder(stream,{mimeType}):new MediaRecorder(stream);
+  mediaRecorder.ondataavailable=e=>{
+    if(e.data&&e.data.size>0)recordedChunks.push(e.data);
+  };
+  mediaRecorder.onerror=e=>{
+    console.error("MediaRecorder error:",e);
+    alert("حدث خطأ أثناء التسجيل. حاول مرة أخرى.");
+  };
+  mediaRecorder.onstop=()=>{
+    finishRecording();
+    if(screenStream){screenStream.getTracks().forEach(t=>t.stop());screenStream=null;}
+    if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+    if(recordingStream){recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;}
+    const video=document.getElementById("facecam");
+    if(video){video.pause();video.srcObject=null;video.classList.remove("active");video.style.display="none";}
+    stopSelfieTimer();
+    setRecordingButton(false);
+  };
+  mediaRecorder.start(1000);
+  setRecordingButton(true);
+  startSelfieTimer();
+}
+async function startScreenRecord(){
+  const menu=document.getElementById("camMenu");
+  if(menu)menu.classList.remove("show");
+  try{
+    if(!recordingSupported())throw new Error("تسجيل الشاشة غير مدعوم في هذا المتصفح أو WebView.");
+    if(mediaRecorder&&mediaRecorder.state!=="inactive")throw new Error("يوجد تسجيل يعمل بالفعل.");
+    screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+    recordingStream=new MediaStream(screenStream.getTracks());
+    prepareRecorder(recordingStream);
+    const videoTrack=screenStream.getVideoTracks()[0];
+    if(videoTrack)videoTrack.addEventListener("ended",()=>stopRecording(),{once:true});
+  }catch(e){
+    if(screenStream){screenStream.getTracks().forEach(t=>t.stop());screenStream=null;}
+    if(recordingStream){recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;}
+    setRecordingButton(false);
+    alert("تعذر بدء تسجيل الشاشة: "+(e.message||"تم إلغاء الطلب أو أن الميزة غير مدعومة"));
+  }
+}
+async function startVideoRecord(){
+  const menu=document.getElementById("camMenu");
+  if(menu)menu.classList.remove("show");
+  try{
+    if(!recordingSupported())throw new Error("تسجيل الشاشة غير مدعوم في هذا المتصفح أو WebView.");
+    if(mediaRecorder&&mediaRecorder.state!=="inactive")throw new Error("يوجد تسجيل يعمل بالفعل.");
+
+    // نبدأ مشاركة الشاشة أولاً لأن المتصفح يشترط أن يتم ذلك من ضغطة المستخدم.
+    screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+
+    // نطلب الكاميرا والميكروفون بعد موافقة مشاركة الشاشة.
+    camStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"user"},width:{ideal:640},height:{ideal:640}},
+      audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}
+    });
+
+    const facecam=document.getElementById("facecam");
+    facecam.srcObject=camStream;
+    facecam.muted=true;
+    facecam.setAttribute("playsinline","");
+    facecam.classList.add("active");
+    facecam.style.display="block";
+    await facecam.play();
+
+    // تسجيل مسار الشاشة مع صوت الشاشة والميكروفون في ملف واحد.
+    const tracks=[...screenStream.getVideoTracks(),...screenStream.getAudioTracks(),...camStream.getAudioTracks()];
+    recordingStream=new MediaStream(tracks);
+    prepareRecorder(recordingStream);
+
+    const videoTrack=screenStream.getVideoTracks()[0];
+    if(videoTrack)videoTrack.addEventListener("ended",()=>stopRecording(),{once:true});
+  }catch(e){
+    if(screenStream){screenStream.getTracks().forEach(t=>t.stop());screenStream=null;}
+    if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+    if(recordingStream){recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;}
+    const facecam=document.getElementById("facecam");
+    if(facecam){facecam.pause();facecam.srcObject=null;facecam.classList.remove("active");facecam.style.display="none";}
+    stopSelfieTimer();
+    setRecordingButton(false);
+    alert("تعذر بدء التسجيل مع السيلفي: "+(e.message||"تأكد من السماح بمشاركة الشاشة والكاميرا والميكروفون."));
+  }
+}
+function stopRecording(){
+  if(mediaRecorder&&mediaRecorder.state!=="inactive"){
+    try{mediaRecorder.requestData();}catch(e){}
+    try{mediaRecorder.stop();}catch(e){console.error("Recorder stop error:",e);}
+  }else{
+    stopSelfieTimer();
+    setRecordingButton(false);
+    if(screenStream){screenStream.getTracks().forEach(t=>t.stop());screenStream=null;}
+    if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+    if(recordingStream){recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;}
+  }
+  const menu=document.getElementById("camMenu");
+  if(menu)menu.classList.remove("show");
+}
+function stopSelfiePreview(){
+  if(mediaRecorder&&mediaRecorder.state!=="inactive"){
+    stopRecording();
+    return;
+  }
+  stopSelfieTimer();
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
+  const video=document.getElementById("facecam");
+  if(video){video.pause();video.srcObject=null;video.classList.remove("active");video.style.display="none";}
+  if(screenStream){screenStream.getTracks().forEach(t=>t.stop());screenStream=null;}
+  if(recordingStream){recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;}
+  setRecordingButton(false);
+  const menu=document.getElementById("camMenu");
+  if(menu)menu.classList.remove("show");
+}
+function getVideoFilename(){
+  return "GOLD-MARKET-XAUUSD-"+new Date().toISOString().replace(/[:.]/g,"-")+".webm";
+}
+function downloadVideoBlob(blob,filename){
+  if(!blob||!blob.size)throw new Error("ملف التسجيل فارغ.");
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
+  a.style.display="none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  // نؤخر تحرير الرابط حتى يتمكن Android WebView من بدء التنزيل.
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function finishRecording(){
+  if(!recordedChunks.length){
+    lastBlob=null;
+    alert("لم يصل أي جزء من التسجيل. تحقق من دعم تسجيل الشاشة في المتصفح.");
+    return;
+  }
+  const mime=(recordedChunks.find(c=>c.type)?.type)||"video/webm";
+  lastBlob=new Blob(recordedChunks,{type:mime});
+  recordedChunks=[];
+  if(!lastBlob.size){alert("تعذر إنشاء ملف الفيديو.");return;}
+  const info=document.getElementById("recordSaveInfo");
+  if(info)info.innerText="حجم الفيديو: "+(lastBlob.size/1024/1024).toFixed(2)+" MB — اختر حفظ الفيديو أو مشاركته.";
+  const overlay=document.getElementById("recordSaveOverlay");
+  if(overlay)overlay.style.display="flex";
+  const menu=document.getElementById("camMenu");
+  if(menu)menu.classList.remove("show");
+}
+function closeRecordSave(){
+  const overlay=document.getElementById("recordSaveOverlay");
+  if(overlay)overlay.style.display="none";
+}
+async function shareRecordedVideo(){
+  if(!lastBlob){alert("لا يوجد تسجيل جاهز للحفظ.");return;}
+  const filename=getVideoFilename();
+  try{
+    const file=new File([lastBlob],filename,{type:lastBlob.type||"video/webm"});
+    if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+      await navigator.share({files:[file],title:"GOLD MARKET",text:"تسجيل شاشة GOLD MARKET"});
+      closeRecordSave();
+      return;
+    }
+    throw new Error("المشاركة بالملفات غير مدعومة في هذا المتصفح.");
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    alert("تعذرت المشاركة: "+(e.message||e));
+  }
+}
+async function saveToStudio(){
+  if(!lastBlob){alert("لا يوجد تسجيل جاهز للحفظ.");return;}
+  const filename=getVideoFilename();
+  const file=new File([lastBlob],filename,{type:lastBlob.type||"video/webm"});
+
+  // جسر Android اختياري: يستخدم فقط إذا كان التطبيق المضيف يوفّره فعلاً.
+  try{
+    const bridge=window.Android;
+    const saveFn=bridge&&(bridge.saveVideo||bridge.saveFile);
+    if(typeof saveFn==="function"){
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try{
+          const result=saveFn.call(bridge,reader.result,filename);
+          if(result!==false){closeRecordSave();return;}
+        }catch(e){console.warn("Android save bridge failed:",e);}
+        downloadVideoBlob(lastBlob,filename);
+        alert("تم تجهيز التنزيل. إذا لم يظهر في الاستوديو، افتح مجلد التنزيلات وانقل الفيديو إلى Movies.");
+      };
+      reader.onerror=()=>alert("تعذرت قراءة ملف الفيديو للحفظ.");
+      reader.readAsDataURL(file);
+      return;
+    }
+  }catch(e){console.warn("Android bridge unavailable:",e);}
+
+  // المشاركة تتيح اختيار حفظ الفيديو إلى الجهاز أو إلى تطبيق الصور/الملفات.
+  try{
+    if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+      await navigator.share({files:[file],title:"GOLD MARKET",text:"تسجيل شاشة GOLD MARKET"});
+      closeRecordSave();
+      return;
+    }
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    console.warn("Share unavailable:",e);
+  }
+
+  // بديل المتصفح: تنزيل الملف، ثم يستطيع المستخدم نقله إلى الاستوديو.
+  try{
+    downloadVideoBlob(lastBlob,filename);
+    closeRecordSave();
+    alert("بدأ تنزيل الفيديو. ستجده غالباً في مجلد التنزيلات، ويمكنك نقله إلى الاستوديو / Movies.");
+  }catch(e){
+    alert("تعذر حفظ الفيديو: "+(e.message||e));
+  }
+}
 function getToken(){const a="275ad01eb1dbd5d830fb7ce7";const b="bea60886-3e86f71562e";const c="8a6c17bd995d9747bf26d";return a+b+c;}
 const wrap=document.getElementById("wrap");
 const chart=LightweightCharts.createChart(document.getElementById("chart"),{width:wrap.clientWidth,height:wrap.clientHeight,layout:{background:{color:"#0a0e17"},textColor:"#d1d5db",fontFamily:"Arial"},grid:{vertLines:{color:"#1f2937"},horzLines:{color:"#1f2937"}},rightPriceScale:{borderColor:"#334155",scaleMargins:{top:.05,bottom:.05},autoScale:true},timeScale:{timeVisible:true,secondsVisible:false,rightOffset:10,barSpacing:8,minBarSpacing:2,borderColor:"#334155"},crosshair:{mode:LightweightCharts.CrosshairMode.Normal},localization:{locale:"en-US",priceFormatter:p=>Number(p).toFixed(3)}});
@@ -456,21 +916,63 @@ function applyFbPrice(){ if(!fbPrice) return; document.querySelectorAll('.price'
 setInterval(applyFbPrice,800);
 window.setGoldPrice=function(p){ return fbDB.ref('gold-market/price').set({value:String(p),updatedAt:Date.now()}); };
 var fbSeen={};
+// معرّف مستقل لكل تبويب: يمنع تكرار الرسالة على المرسل، ويسمح لبقية التبويبات باستقبالها.
+var myDeviceId='';
+try{
+  myDeviceId=sessionStorage.getItem('stock001_chat_tab_id')||'';
+  if(!myDeviceId){
+    myDeviceId='tab-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
+    sessionStorage.setItem('stock001_chat_tab_id',myDeviceId);
+  }
+}catch(e){myDeviceId='tab-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);}
+
+function sendChatRecordToFirebase(text,analysis){
+  var p={};
+  try{p=getProfile()||window.myProfile||{};}catch(e){p=window.myProfile||{};}
+  var record={
+    name:p.name||'زائر', photo:p.photo||'', gender:p.gender||'male',
+    deviceId:myDeviceId, text:String(text||''), analysis:String(analysis||''), time:Date.now(),
+    isAnalyst:(typeof isAnalyst==='function'?!!isAnalyst():false)
+  };
+  return fbDB.ref('gold-market/chat/messages').push(record);
+}
+window.sendChatRecordToFirebase=sendChatRecordToFirebase;
+
 var origSendChat=window.sendChat;
 window.sendChat=function(){
   var inp=document.getElementById('chatInput');
   var t=inp?(inp.value||'').trim():'';
-  var myName='زائر'; try{ if(window.myProfile&&myProfile.name) myName=myProfile.name; }catch(e){}
-  var myPhoto=''; var myGender='male'; try{ if(window.myProfile){ if(myProfile.photo) myPhoto=myProfile.photo; if(myProfile.gender) myGender=myProfile.gender; } }catch(e){}
-  var myDeviceId=(localStorage.getItem('stock001_device_id')||('u-'+Date.now()+'-'+Math.random().toString(36).slice(2,8))); try{ localStorage.setItem('stock001_device_id',myDeviceId); }catch(e){} myDeviceId=myDeviceId+'-s'+Math.random().toString(36).slice(2,6);
-if(t){ try{ fbDB.ref('gold-market/chat/messages').push({name:(getProfile()&&getProfile().name)||myName||'زائر',photo:(getProfile()&&getProfile().photo)||myPhoto||'',gender:myGender,deviceId:myDeviceId,text:t,time:Date.now()}); }catch(e){} }
-  if(origSendChat) return origSendChat.apply(this,arguments);
+  if(!t){if(origSendChat)return origSendChat.apply(this,arguments);return;}
+  // شغّل التحقق الأصلي أولاً؛ لا نرسل إلى Firebase إن كان المستخدم محظوراً أو مكتوماً.
+  var result;
+  if(origSendChat) result=origSendChat.apply(this,arguments);
+  if(inp && inp.value===''){
+    sendChatRecordToFirebase(t).catch(function(err){
+      console.error('Firebase chat send error:',err);
+      alert('تعذر إرسال الرسالة إلى بقية المستخدمين. تحقق من اتصال الإنترنت وصلاحيات Firebase.');
+    });
+  }
+  return result;
 };
+
 fbDB.ref('gold-market/chat/messages').limitToLast(50).on('child_added',function(snap){
-  var key=snap.key; if(fbSeen[key]) return; fbSeen[key]=1;
-  var m=snap.val()||{}; var myName=''; try{ if(window.myProfile&&myProfile.name) myName=myProfile.name; }catch(e){}
-  if(m.deviceId&&m.deviceId===myDeviceId) return; if(m.time && Date.now()-m.time >120000) return; if(!window.__lastChat && m.msg){return;} if(window.__lastChat===m.msg+m.name+m.time) return; window.__lastChat=m.msg+m.name+m.time; var el=window.__chatEl; if(!el) return; if(m.msg && m.msg.trim().startsWith('{')){ try{ var parsed=JSON.parse(m.msg); if(parsed && parsed.type==='analysis'){ renderSharedAnalysis(parsed, el); return; } }catch(e){} } if(m.type==='analysis'){ renderSharedAnalysis(m, el); return; } if(m.type==='image' && m.msg && m.msg.startsWith('data:image')){ var d=document.createElement('div'); d.className='msg '+(m.name===myName?'me':'other'); d.innerHTML='<div class="bubble" style="padding:4px;background:'+(m.name===myName?'#f5c518':'#222')+'"><img src="'+m.msg+'" style="max-width:100%;border-radius:8px"></div>'; el.appendChild(d); window.__scrollChat&&window.__scrollChat(); return; } if(window.__chatRender && window.__chatRender(m)) return; var own = m.name===myName; var d=document.createElement('div'); d.className='msg '+(own?'me':'other'); d.style.cssText='display:flex;flex-direction:column;align-items:'+(own?'flex-end':'flex-start')+';margin:8px 0;'; d.innerHTML='<div class="bubble '+(own?'me':'other')+'">'+m.msg+'</div>'; if(!own){ var nm=document.createElement('div'); nm.style.cssText='font-size:11px;opacity:.7;margin-bottom:2px;padding:0 8px;'; nm.textContent=m.name; d.prepend(nm); } el.appendChild(d); window.__scrollChat&&window.__scrollChat();
-  try{ if(typeof addChatMsg==='function') addChatMsg(m.text||'',false,{id:'',name:m.name||'زائر',photo:m.photo||'',isMe:false},null); }catch(e){}
+  var key=snap.key;
+  if(fbSeen[key])return;
+  fbSeen[key]=true;
+  var m=snap.val()||{};
+  // الرسالة التي أرسلها هذا التبويب عُرضت محلياً بالفعل.
+  if(m.deviceId && m.deviceId===myDeviceId)return;
+  try{
+    if(typeof addChatMsg==='function'){
+      addChatMsg(m.text||'',false,{
+        id:key, colorId:m.deviceId||m.name||'member', name:m.name||'زائر', photo:m.photo||'',
+        gender:m.gender||'male', isMe:false, isAnalyst:!!m.isAnalyst,
+        role:m.isAnalyst?'analyst':'member'
+      },null,m.analysis||'');
+    }
+  }catch(e){console.error('Firebase chat render error:',e);}
+},function(error){
+  console.error('Firebase chat listener error:',error);
 });
 window.sendContactToFirebase=function(name,msg){ return fbDB.ref('gold-market/contact/messages').push({name:name||'زائر',text:msg||'',time:Date.now()}); };
 if(location.search.indexOf('admin=1')!==-1){
@@ -485,10 +987,83 @@ if(location.search.indexOf('admin=1')!==-1){
 }catch(e){ console.log(e); }
 </script>
 <!-- END FIREBASE -->
+<div id="adminPanel" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.85);padding:15px;overflow:auto"><div style="max-width:480px;margin:20px auto;background:#0f172a;border:1px solid #334155;border-radius:16px;padding:16px;color:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><b>⚙️ لوحة المدير</b><button onclick="closeAdmin()" style="background:#1e293b;color:#fff;border:0;padding:6px 12px;border-radius:8px">✕</button></div><div id="adminStats" style="margin:12px 0;background:#0a0e17;border-radius:12px;padding:12px;font-size:13px;line-height:1.9">جار التحميل...</div><hr style="border-color:#334155"><b>🎟️ صنع كود جديد - صالح 30 يوم</b><div style="display:flex;gap:6px;margin-top:8px"><input id="newCodeName" placeholder="اسم المستلم - اختياري" style="flex:1;padding:10px;border-radius:10px;border:1px solid #334155;background:#0a0e17;color:#fff"><button onclick="createCode()" style="padding:10px 14px;border:0;border-radius:10px;background:#f5c518;font-weight:bold">صنع +</button></div><div id="newCodeResult" style="margin-top:10px;font-size:13px;color:#4ade80"></div><hr style="border-color:#334155"><b>📋 الأكواد</b><div id="codesList" style="margin-top:8px;font-size:12px"></div></div></div>
+<style>
+#appModalOverlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px}
+#appModal{background:#151515;border:1px solid #d4af37;border-radius:16px;padding:20px;width:100%;max-width:360px;box-shadow:0 0 18px rgba(212,175,55,.55),0 0 2px #d4af37;color:#fff;text-align:center}
+#appModal h3{color:#d4af37;margin:0 0 10px;font-size:17px}
+#appModal p{color:#e8e8e8;font-size:14px;line-height:1.6;margin:0 0 14px}
+#appModal input{width:100%;background:#0f0f0f;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;text-align:center;outline:none}
+#appModal input:focus{border-color:#d4af37;box-shadow:0 0 8px rgba(212,175,55,.4)}
+#appModal .btns{display:flex;gap:10px;margin-top:16px}
+#appModal button{flex:1;padding:11px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+#appModal .ok{background:linear-gradient(180deg,#f0d060,#d4af37);color:#000}
+#appModal .cancel{background:#222;color:#fff;border:1px solid #444}
+</style>
+
+<div id="appModalOverlay">
+  <div id="appModal">
+    <h3 id="appModalTitle">GOLD MARKET</h3>
+    <p id="appModalText"></p>
+    <input id="appModalInput" style="display:none">
+    <div class="btns">
+      <button class="cancel" id="appModalCancel">إلغاء</button>
+      <button class="ok" id="appModalOk">حسناً</button>
+    </div>
+  </div>
+</div>
 </body>
 <script>
+function openAdminHub(){openAdmin();}
+
+function openAdmin(){document.getElementById('adminPanel').style.display='block';loadAdmin();}
+function closeAdmin(){document.getElementById('adminPanel').style.display='none';}
+function getCodes(){try{return JSON.parse(localStorage.getItem('topCodes')||'[]')}catch(e){return[]}}
+function saveCodes(c){localStorage.setItem('topCodes',JSON.stringify(c))}
+function loadAdmin(){renderViewers();let codes=getCodes();let now=Date.now();let active=codes.filter(c=>c.expires>now);let used=codes.filter(c=>c.used);document.getElementById('adminStats').innerHTML='📦 مجموع الأكواد: '+codes.length+'<br>✅ صالحة هلأ: '+active.length+'<br>🎟️ مستعملة: '+used.length+'<br>⏰ منتهية: '+(codes.length-active.length);document.getElementById('codesList').innerHTML=codes.length?codes.map(c=>'<div style="background:#0a0e17;padding:8px;border-radius:8px;margin-bottom:6px">🔑 <b>'+c.code+'</b> - '+(c.name||'بدون اسم')+'<br>📅 ينتهي: '+new Date(c.expires).toLocaleDateString('ar-LB')+' - '+(c.used?'✅ مستعمل':'⏳ صالح')+' <button onclick="copyCode(\''+c.code+'\')" style="float:left;background:#1e293b;color:#fff;border:0;padding:3px 8px;border-radius:6px">نسخ</button></div>').join(''):'ما في أكواد بعد - صنع أول كود 👆';}
+function trackView(){try{let d=new Date().toISOString().slice(0,10);let v=JSON.parse(localStorage.getItem('topViews')||'{}');v[d]=(v[d]||0)+1;localStorage.setItem('topViews',JSON.stringify(v));}catch(e){}}
+function renderViewers(){try{let v=JSON.parse(localStorage.getItem('topViews')||'{}');let keys=Object.keys(v).sort().slice(-365);let total=Object.values(v).reduce((a,b)=>a+b,0);let today=new Date().toISOString().slice(0,10);let todayN=v[today]||0;let max=Math.max(...keys.map(k=>v[k]),1);let chart=keys.map(k=>'<div title="'+k+' : '+v[k]+'" style="flex:1;min-width:3px;background:'+(k===today?'#f5c518':'#334155')+';height:'+Math.max(6,Math.round(v[k]/max*65))+'px;border-radius:2px"></div>').join('');let box=document.getElementById('viewersBox');if(!box){let s=document.getElementById('adminStats');if(s){box=document.createElement('div');box.id='viewersBox';box.style.cssText='margin:12px 0;background:#0a0e17;border:1px solid #f5c518;border-radius:12px;padding:12px';box.innerHTML='<b>👁️ المشاهدين - على مدار السنة</b><div id="viewersToday" style="font-size:22px;font-weight:bold;color:#f5c518;margin:6px 0"></div><div id="viewersChart" style="display:flex;align-items:flex-end;gap:2px;height:70px;overflow-x:auto"></div><div id="viewersTotal" style="font-size:12px;color:#94a3b8;margin-top:6px"></div>';s.after(box);}}if(box){document.getElementById('viewersToday').innerHTML='اليوم: '+todayN+' 👁️';document.getElementById('viewersChart').innerHTML=chart||'ما في مشاهدات بعد';document.getElementById('viewersTotal').innerHTML='المجموع: '+total+' مشاهدة | أيام مسجلة: '+keys.length+' | كل عمود = يوم - الأصفر = اليوم';}}catch(e){}}
+trackView();function createCode(){let name=document.getElementById('newCodeName').value.trim();let code='TOP-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();let codes=getCodes();codes.unshift({code:code,name:name,created:Date.now(),expires:Date.now()+30*24*60*60*1000,used:false});saveCodes(codes);document.getElementById('newCodeResult').innerHTML='✅ الكود: <b style="font-size:16px">'+code+'</b><br>📅 صالح لـ 30 يوم - لـ '+(name||'بدون اسم')+'<br>📋 انسخو وابعثو';document.getElementById('newCodeName').value='';loadAdmin();}
+function copyCode(t){navigator.clipboard.writeText(t);alert('اننسخ: '+t)}
+function activateFriendCode(){let v=document.getElementById('friendCodeInput').value.trim().toUpperCase();if(!v)return alert('حط الرمز أولاً');let codes=getCodes();let f=codes.find(c=>c.code===v);if(!f)return alert('❌ الرمز غلط');if(f.expires<Date.now())return alert('❌ الرمز منتهي - صارلو أكتر من 30 يوم');if(f.used)return alert('❌ الرمز مستعمل قبل');f.used=true;f.usedAt=Date.now();saveCodes(codes);localStorage.setItem('vipActive','1');alert('✅ تم التفعيل! صرت VIP - مبروك 🎉');location.reload();}
 document.addEventListener('touchmove',function(e){
   if(e.target.closest && e.target.closest('#wrap')){ e.preventDefault(); }
 },{passive:false});
+function appAlert(msg,title){
+  return new Promise(res=>{
+    document.getElementById('appModalTitle').innerText=title||'GOLD MARKET';
+    document.getElementById('appModalText').innerText=msg;
+    let inp=document.getElementById('appModalInput'); inp.style.display='none';
+    let ov=document.getElementById('appModalOverlay'); ov.style.display='flex';
+    document.getElementById('appModalCancel').style.display='none';
+    let ok=document.getElementById('appModalOk'); ok.innerText='حسناً';
+    ok.onclick=()=>{ov.style.display='none';document.getElementById('appModalCancel').style.display='block';res()};
+  });
+}
+function appPrompt(msg,title){
+  return new Promise(res=>{
+    document.getElementById('appModalTitle').innerText=title||'GOLD MARKET';
+    document.getElementById('appModalText').innerText=msg;
+    let inp=document.getElementById('appModalInput'); inp.style.display='block'; inp.value=''; inp.placeholder='الصق هنا...';
+    let ov=document.getElementById('appModalOverlay'); ov.style.display='flex';
+    document.getElementById('appModalOk').innerText='تأكيد';
+    document.getElementById('appModalOk').onclick=()=>{ov.style.display='none';res(inp.value)};
+    document.getElementById('appModalCancel').onclick=()=>{ov.style.display='none';res(null)};
+    setTimeout(()=>inp.focus(),100);
+  });
+}
+function appConfirm(msg,title){
+  return new Promise(res=>{
+    document.getElementById('appModalTitle').innerText=title||'GOLD MARKET';
+    document.getElementById('appModalText').innerText=msg;
+    let inp=document.getElementById('appModalInput'); inp.style.display='none';
+    let ov=document.getElementById('appModalOverlay'); ov.style.display='flex';
+    let ok=document.getElementById('appModalOk'); ok.innerText='نعم';
+    let can=document.getElementById('appModalCancel'); can.style.display='block'; can.innerText='إلغاء';
+    ok.onclick=()=>{ov.style.display='none';res(true)};
+    can.onclick=()=>{ov.style.display='none';res(false)};
+  });
+}
+window.alert=(m)=>appAlert(m);
 </script>
 </html>
