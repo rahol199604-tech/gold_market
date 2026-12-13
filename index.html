@@ -1067,5 +1067,9 @@ function appConfirm(msg,title){
   });
 }
 window.alert=(m)=>appAlert(m);
+</script><script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
 </script>
 </html>
