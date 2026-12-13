@@ -1,0 +1,17 @@
+{
+  "name": "GOLD MARKET",
+  "short_name": "GOLD MARKET",
+  "description": "Gold Market - Gold vs Dollar",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#FFD700",
+  "icons": [
+    {
+      "src": "file_0000000050ec61fdb0eabaf1abbc6e0.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
