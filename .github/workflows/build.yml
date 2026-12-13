@@ -9,7 +9,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -19,16 +20,22 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '21'
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Create Capacitor App
         run: |
+          ls -la
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Gold Market" com.goldmarket.app --web-dir=www
-          mkdir -p www
-          cp index.html www/index.html
           npx cap add android
+          mkdir -p www
+          cp *.html www/index.html
+          ls -la www/
           npx cap sync android
 
       - name: Build APK
@@ -40,5 +47,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: gold-market-apk
+          name: Gold-Market-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
