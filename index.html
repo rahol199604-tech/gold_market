@@ -666,47 +666,47 @@ async function startScreenRecord(){
   }
 }
 async function startVideoRecord(){
-  const menu=document.getElementById("camMenu");
-  if(menu)menu.classList.remove("show");
+ async function startVideoRecord(){
+ if(isRecording)return;
+ let screenStream=null,camStream=null,recordingStream=null;
+ try{
+  camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},audio:true});
   try{
-    if(!recordingSupported())throw new Error("تسجيل الشاشة غير مدعوم في هذا المتصفح أو WebView.");
-    if(mediaRecorder&&mediaRecorder.state!=="inactive")throw new Error("يوجد تسجيل يعمل بالفعل.");
-
-    // نبدأ مشاركة الشاشة أولاً لأن المتصفح يشترط أن يتم ذلك من ضغطة المستخدم.
-    screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
-
-    // نطلب الكاميرا والميكروفون بعد موافقة مشاركة الشاشة.
-    camStream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:{ideal:"user"},width:{ideal:640},height:{ideal:640}},
-      audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}
-    });
-
-    const facecam=document.getElementById("facecam");
-    facecam.srcObject=camStream;
-    facecam.muted=true;
-    facecam.setAttribute("playsinline","");
-    facecam.classList.add("active");
-    facecam.style.display="block";
-    await facecam.play();
-
-    // تسجيل مسار الشاشة مع صوت الشاشة والميكروفون في ملف واحد.
-    const tracks=[...screenStream.getVideoTracks(),...screenStream.getAudioTracks(),...camStream.getAudioTracks()];
-    recordingStream=new MediaStream(tracks);
-    prepareRecorder(recordingStream);
-
-    const videoTrack=screenStream.getVideoTracks()[0];
-    if(videoTrack)videoTrack.addEventListener("ended",()=>stopRecording(),{once:true});
+   screenStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
   }catch(e){
-    if(screenStream){screenStream.getTracks().forEach(t=>t.stop());screenStream=null;}
-    if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
-    if(recordingStream){recordingStream.getTracks().forEach(t=>t.stop());recordingStream=null;}
-    const facecam=document.getElementById("facecam");
-    if(facecam){facecam.pause();facecam.srcObject=null;facecam.classList.remove("active");facecam.style.display="none";}
-    stopSelfieTimer();
-    setRecordingButton(false);
-    alert("تعذر بدء التسجيل مع السيلفي: "+(e.message||"تأكد من السماح بمشاركة الشاشة والكاميرا والميكروفون."));
+   // PWA / WebView ما بيدعم getDisplayMedia - منسجل الواجهة بـ Canvas
+   const canvas=document.createElement("canvas");
+   canvas.width=720; canvas.height=1280;
+   const ctx=canvas.getContext("2d");
+   if(!window.html2canvas){
+    await new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+   }
+   screenStream=canvas.captureStream(15);
+   window._canvasTimer=setInterval(async()=>{
+    try{
+     const shot=await html2canvas(document.body,{useCORS:true,scale:0.5});
+     ctx.drawImage(shot,0,0,canvas.width,canvas.height);
+    }catch(err){}
+   },300);
   }
-}
+  const facecam=document.getElementById("facecam");
+  if(facecam){facecam.srcObject=camStream;facecam.muted=true;facecam.setAttribute("playsinline","");facecam.classList.add("active");facecam.style.display="block";await facecam.play();}
+  const tracks=[...screenStream.getVideoTracks(),...camStream.getAudioTracks(),...camStream.getVideoTracks()];
+  recordingStream=new MediaStream(tracks);
+  prepareRecorder(recordingStream);
+  const videoTrack=screenStream.getVideoTracks()[0];
+  if(videoTrack)videoTrack.addEventListener("ended",()=>{stopVideoRecord();});
+ }catch(e){
+  if(screenStream){screenStream.getTracks().forEach(t=>t.stop());}
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());}
+  if(recordingStream){recordingStream.getTracks().forEach(t=>t.stop());}
+  if(window._canvasTimer)clearInterval(window._canvasTimer);
+  const facecam=document.getElementById("facecam");
+  if(facecam){facecam.pause();facecam.srcObject=null;facecam.classList.remove("active");facecam.style.display="none";}
+  stopSelfieTimer();setRecordingButton(false);
+  alert("تعذر بدء التسجيل مع السيلفي: "+(e.message||e));
+ }
+ }
 function stopRecording(){
   if(mediaRecorder&&mediaRecorder.state!=="inactive"){
     try{mediaRecorder.requestData();}catch(e){}
